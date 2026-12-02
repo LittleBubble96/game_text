@@ -14767,6 +14767,1144 @@ MonoBehaviour:
       - strokeIndices: 00000000010000000200000003000000040000000500000006000000070000000800000009000000
     answerCountMode: 0
     requiredAnswerCount: 19
+  - levelName: Level_235
+    baseCharacter: "\u94C1"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0700000008000000
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 0800000009000000
+    - answerCharacter: "\u5927"
+      strokeSets:
+      - strokeIndices: 070000000800000009000000
+    - answerCharacter: "\u592B"
+      strokeSets:
+      - strokeIndices: 06000000070000000800000009000000
+    - answerCharacter: "\u5931"
+      strokeSets:
+      - strokeIndices: 0500000006000000070000000800000009000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 01000000
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 06000000
+      - strokeIndices: 07000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0100000002000000
+      - strokeIndices: 0100000003000000
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0600000007000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 010000000200000003000000
+    - answerCharacter: "\u94C1"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000070000000800000009000000
+    answerCountMode: 0
+    requiredAnswerCount: 9
+  - levelName: Level_236
+    baseCharacter: "\u65E6"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 04000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+      - strokeIndices: 0300000004000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+    - answerCharacter: "\u65E6"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+    answerCountMode: 0
+    requiredAnswerCount: 6
+  - levelName: Level_237
+    baseCharacter: "\u5584"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 090000000a0000000b000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0300000005000000
+      - strokeIndices: 0400000005000000
+    - answerCharacter: "\u5DE5"
+      strokeSets:
+      - strokeIndices: 020000000500000008000000
+    - answerCharacter: "\u571F"
+      strokeSets:
+      - strokeIndices: 040000000500000008000000
+      - strokeIndices: 030000000500000008000000
+    - answerCharacter: "\u738B"
+      strokeSets:
+      - strokeIndices: 02000000050000000300000008000000
+      - strokeIndices: 02000000040000000500000008000000
+    - answerCharacter: "\u7F8A"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000
+    - answerCharacter: "\u5170"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+      - strokeIndices: 0000000001000000020000000300000008000000
+      - strokeIndices: 0000000001000000020000000400000008000000
+      - strokeIndices: 0000000001000000030000000400000008000000
+      - strokeIndices: 000000000100000002000000030000000b000000
+      - strokeIndices: 000000000100000002000000040000000b000000
+      - strokeIndices: 000000000100000002000000080000000b000000
+      - strokeIndices: 000000000100000003000000040000000b000000
+      - strokeIndices: 000000000100000003000000080000000b000000
+      - strokeIndices: 000000000100000004000000080000000b000000
+    - answerCharacter: "\u8A00"
+      strokeSets:
+      - strokeIndices: 00000000020000000300000004000000090000000a0000000b000000
+      - strokeIndices: 00000000020000000300000008000000090000000a0000000b000000
+      - strokeIndices: 00000000020000000400000008000000090000000a0000000b000000
+      - strokeIndices: 00000000030000000400000008000000090000000a0000000b000000
+    - answerCharacter: "\u4E3B"
+      strokeSets:
+      - strokeIndices: 0000000002000000030000000500000008000000
+      - strokeIndices: 0000000002000000040000000500000008000000
+    - answerCharacter: "\u7ACB"
+      strokeSets:
+      - strokeIndices: 0000000004000000060000000700000008000000
+      - strokeIndices: 0000000002000000060000000700000008000000
+      - strokeIndices: 000000000200000006000000070000000b000000
+      - strokeIndices: 0000000003000000060000000700000008000000
+      - strokeIndices: 000000000300000006000000070000000b000000
+      - strokeIndices: 000000000400000006000000070000000b000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 04000000
+      - strokeIndices: 08000000
+      - strokeIndices: 0b000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+      - strokeIndices: 0200000008000000
+      - strokeIndices: 0300000004000000
+      - strokeIndices: 0300000008000000
+      - strokeIndices: 0400000008000000
+      - strokeIndices: 020000000b000000
+      - strokeIndices: 030000000b000000
+      - strokeIndices: 040000000b000000
+      - strokeIndices: 080000000b000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+      - strokeIndices: 020000000300000008000000
+      - strokeIndices: 020000000400000008000000
+      - strokeIndices: 030000000400000008000000
+      - strokeIndices: 02000000030000000b000000
+      - strokeIndices: 02000000040000000b000000
+      - strokeIndices: 02000000080000000b000000
+      - strokeIndices: 03000000040000000b000000
+      - strokeIndices: 03000000080000000b000000
+      - strokeIndices: 04000000080000000b000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 02000000030000000400000008000000
+      - strokeIndices: 0200000003000000040000000b000000
+      - strokeIndices: 0200000003000000080000000b000000
+      - strokeIndices: 0200000004000000080000000b000000
+      - strokeIndices: 0300000004000000080000000b000000
+    - answerCharacter: "\u5584"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+    - answerCharacter: "\u53E4"
+      strokeSets:
+      - strokeIndices: 0400000005000000090000000a0000000b000000
+      - strokeIndices: 0300000005000000090000000a0000000b000000
+    - answerCharacter: "\u4E2B"
+      strokeSets:
+      - strokeIndices: 000000000100000005000000
+    - answerCharacter: "\u5E72"
+      strokeSets:
+      - strokeIndices: 020000000300000005000000
+      - strokeIndices: 020000000400000005000000
+    - answerCharacter: "\u5409"
+      strokeSets:
+      - strokeIndices: 040000000500000008000000090000000a0000000b000000
+      - strokeIndices: 030000000500000008000000090000000a0000000b000000
+    answerCountMode: 0
+    requiredAnswerCount: 19
+  - levelName: Level_238
+    baseCharacter: "\u91CF"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000
+      - strokeIndices: 050000000600000008000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+      - strokeIndices: 05000000060000000700000008000000
+    - answerCharacter: "\u65E6"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+      - strokeIndices: 050000000600000007000000080000000a000000
+      - strokeIndices: 050000000600000007000000080000000b000000
+      - strokeIndices: 0000000001000000020000000300000007000000
+      - strokeIndices: 0000000001000000020000000300000008000000
+      - strokeIndices: 000000000100000002000000030000000a000000
+      - strokeIndices: 000000000100000002000000030000000b000000
+    - answerCharacter: "\u4E98"
+      strokeSets:
+      - strokeIndices: 04000000050000000600000007000000080000000b000000
+      - strokeIndices: 04000000050000000600000007000000080000000a000000
+      - strokeIndices: 02000000050000000600000007000000080000000a000000
+      - strokeIndices: 02000000050000000600000007000000080000000b000000
+      - strokeIndices: 03000000050000000600000007000000080000000a000000
+      - strokeIndices: 03000000050000000600000007000000080000000b000000
+    - answerCharacter: "\u7532"
+      strokeSets:
+      - strokeIndices: 0500000006000000070000000800000009000000
+    - answerCharacter: "\u91CC"
+      strokeSets:
+      - strokeIndices: 05000000060000000700000008000000090000000a0000000b000000
+    - answerCharacter: "\u571F"
+      strokeSets:
+      - strokeIndices: 090000000a0000000b000000
+      - strokeIndices: 07000000090000000b000000
+      - strokeIndices: 08000000090000000b000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0700000009000000
+      - strokeIndices: 0800000009000000
+      - strokeIndices: 090000000a000000
+    - answerCharacter: "\u5DE5"
+      strokeSets:
+      - strokeIndices: 04000000090000000b000000
+    - answerCharacter: "\u4E30"
+      strokeSets:
+      - strokeIndices: 0700000008000000090000000a000000
+    - answerCharacter: "\u738B"
+      strokeSets:
+      - strokeIndices: 0400000007000000090000000b000000
+      - strokeIndices: 0400000008000000090000000b000000
+      - strokeIndices: 04000000090000000a0000000b000000
+    - answerCharacter: "\u5415"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000050000000600000008000000
+    - answerCharacter: "\u660C"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000005000000060000000700000008000000
+    - answerCharacter: "\u4E0A"
+      strokeSets:
+      - strokeIndices: 000000000200000004000000
+      - strokeIndices: 000000000200000003000000
+      - strokeIndices: 050000000700000008000000
+      - strokeIndices: 05000000070000000a000000
+      - strokeIndices: 05000000070000000b000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 04000000
+      - strokeIndices: 07000000
+      - strokeIndices: 08000000
+      - strokeIndices: 0a000000
+      - strokeIndices: 0b000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+      - strokeIndices: 0200000007000000
+      - strokeIndices: 0200000008000000
+      - strokeIndices: 020000000a000000
+      - strokeIndices: 020000000b000000
+      - strokeIndices: 0300000004000000
+      - strokeIndices: 0300000007000000
+      - strokeIndices: 0300000008000000
+      - strokeIndices: 030000000a000000
+      - strokeIndices: 030000000b000000
+      - strokeIndices: 0400000007000000
+      - strokeIndices: 0400000008000000
+      - strokeIndices: 040000000a000000
+      - strokeIndices: 040000000b000000
+      - strokeIndices: 0700000008000000
+      - strokeIndices: 070000000a000000
+      - strokeIndices: 070000000b000000
+      - strokeIndices: 080000000a000000
+      - strokeIndices: 080000000b000000
+      - strokeIndices: 0a0000000b000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+      - strokeIndices: 020000000300000007000000
+      - strokeIndices: 020000000300000008000000
+      - strokeIndices: 02000000030000000a000000
+      - strokeIndices: 02000000030000000b000000
+      - strokeIndices: 020000000400000007000000
+      - strokeIndices: 020000000400000008000000
+      - strokeIndices: 02000000040000000a000000
+      - strokeIndices: 02000000040000000b000000
+      - strokeIndices: 020000000700000008000000
+      - strokeIndices: 02000000070000000a000000
+      - strokeIndices: 02000000070000000b000000
+      - strokeIndices: 02000000080000000a000000
+      - strokeIndices: 02000000080000000b000000
+      - strokeIndices: 020000000a0000000b000000
+      - strokeIndices: 030000000400000007000000
+      - strokeIndices: 030000000400000008000000
+      - strokeIndices: 03000000040000000a000000
+      - strokeIndices: 03000000040000000b000000
+      - strokeIndices: 030000000700000008000000
+      - strokeIndices: 03000000070000000a000000
+      - strokeIndices: 03000000070000000b000000
+      - strokeIndices: 03000000080000000a000000
+      - strokeIndices: 03000000080000000b000000
+      - strokeIndices: 030000000a0000000b000000
+      - strokeIndices: 040000000700000008000000
+      - strokeIndices: 04000000070000000a000000
+      - strokeIndices: 04000000070000000b000000
+      - strokeIndices: 04000000080000000a000000
+      - strokeIndices: 04000000080000000b000000
+      - strokeIndices: 040000000a0000000b000000
+      - strokeIndices: 07000000080000000a000000
+      - strokeIndices: 07000000080000000b000000
+      - strokeIndices: 070000000a0000000b000000
+      - strokeIndices: 080000000a0000000b000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 02000000030000000400000007000000
+      - strokeIndices: 02000000030000000400000008000000
+      - strokeIndices: 0200000003000000040000000a000000
+      - strokeIndices: 0200000003000000040000000b000000
+      - strokeIndices: 02000000030000000700000008000000
+      - strokeIndices: 0200000003000000070000000a000000
+      - strokeIndices: 0200000003000000070000000b000000
+      - strokeIndices: 0200000003000000080000000a000000
+      - strokeIndices: 0200000003000000080000000b000000
+      - strokeIndices: 02000000030000000a0000000b000000
+      - strokeIndices: 02000000040000000700000008000000
+      - strokeIndices: 0200000004000000070000000a000000
+      - strokeIndices: 0200000004000000070000000b000000
+      - strokeIndices: 0200000004000000080000000a000000
+      - strokeIndices: 0200000004000000080000000b000000
+      - strokeIndices: 02000000040000000a0000000b000000
+      - strokeIndices: 0200000007000000080000000a000000
+      - strokeIndices: 0200000007000000080000000b000000
+      - strokeIndices: 02000000070000000a0000000b000000
+      - strokeIndices: 02000000080000000a0000000b000000
+      - strokeIndices: 03000000040000000700000008000000
+      - strokeIndices: 0300000004000000070000000a000000
+      - strokeIndices: 0300000004000000070000000b000000
+      - strokeIndices: 0300000004000000080000000a000000
+      - strokeIndices: 0300000004000000080000000b000000
+      - strokeIndices: 03000000040000000a0000000b000000
+      - strokeIndices: 0300000007000000080000000a000000
+      - strokeIndices: 0300000007000000080000000b000000
+      - strokeIndices: 03000000070000000a0000000b000000
+      - strokeIndices: 03000000080000000a0000000b000000
+      - strokeIndices: 0400000007000000080000000a000000
+      - strokeIndices: 0400000007000000080000000b000000
+      - strokeIndices: 04000000070000000a0000000b000000
+      - strokeIndices: 04000000080000000a0000000b000000
+      - strokeIndices: 07000000080000000a0000000b000000
+    - answerCharacter: "\u91CF"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+    - answerCharacter: "\u5E72"
+      strokeSets:
+      - strokeIndices: 040000000700000009000000
+      - strokeIndices: 040000000800000009000000
+      - strokeIndices: 04000000090000000a000000
+    - answerCharacter: "\u65F1"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000700000009000000
+      - strokeIndices: 00000000010000000200000003000000040000000800000009000000
+      - strokeIndices: 0000000001000000020000000300000004000000090000000a000000
+    answerCountMode: 0
+    requiredAnswerCount: 21
+  - levelName: Level_239
+    baseCharacter: "\u6B65"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u4E0A"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000
+    - answerCharacter: "\u6B62"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 01000000
+      - strokeIndices: 03000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0100000003000000
+    - answerCharacter: "\u6B65"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000
+    answerCountMode: 0
+    requiredAnswerCount: 5
+  - levelName: Level_240
+    baseCharacter: "\u76D8"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u821F"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000
+    - answerCharacter: "\u4E39"
+      strokeSets:
+      - strokeIndices: 01000000020000000300000004000000
+      - strokeIndices: 01000000020000000400000005000000
+    - answerCharacter: "\u76BF"
+      strokeSets:
+      - strokeIndices: 060000000700000008000000090000000a000000
+    - answerCharacter: "\u8840"
+      strokeSets:
+      - strokeIndices: 00000000060000000700000008000000090000000a000000
+      - strokeIndices: 01000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u5DE5"
+      strokeSets:
+      - strokeIndices: 04000000080000000a000000
+      - strokeIndices: 04000000090000000a000000
+    - answerCharacter: "\u7ACB"
+      strokeSets:
+      - strokeIndices: 030000000400000005000000090000000a000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 04000000
+      - strokeIndices: 0a000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 040000000a000000
+    - answerCharacter: "\u76D8"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    answerCountMode: 0
+    requiredAnswerCount: 9
+  - levelName: Level_241
+    baseCharacter: "\u76D6"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u5170"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+      - strokeIndices: 000000000100000002000000030000000a000000
+      - strokeIndices: 000000000100000002000000040000000a000000
+      - strokeIndices: 000000000100000003000000040000000a000000
+    - answerCharacter: "\u738B"
+      strokeSets:
+      - strokeIndices: 02000000030000000400000005000000
+    - answerCharacter: "\u5E72"
+      strokeSets:
+      - strokeIndices: 020000000300000005000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0300000005000000
+    - answerCharacter: "\u571F"
+      strokeSets:
+      - strokeIndices: 030000000400000005000000
+    - answerCharacter: "\u5DE5"
+      strokeSets:
+      - strokeIndices: 020000000400000005000000
+    - answerCharacter: "\u4E3B"
+      strokeSets:
+      - strokeIndices: 0000000002000000030000000400000005000000
+    - answerCharacter: "\u76BF"
+      strokeSets:
+      - strokeIndices: 060000000700000008000000090000000a000000
+    - answerCharacter: "\u8840"
+      strokeSets:
+      - strokeIndices: 01000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 04000000
+      - strokeIndices: 0a000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+      - strokeIndices: 020000000a000000
+      - strokeIndices: 0300000004000000
+      - strokeIndices: 030000000a000000
+      - strokeIndices: 040000000a000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+      - strokeIndices: 02000000030000000a000000
+      - strokeIndices: 02000000040000000a000000
+      - strokeIndices: 03000000040000000a000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 0200000003000000040000000a000000
+    - answerCharacter: "\u76D6"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u4E2B"
+      strokeSets:
+      - strokeIndices: 000000000100000005000000
+    answerCountMode: 0
+    requiredAnswerCount: 15
+  - levelName: Level_242
+    baseCharacter: "\u667A"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 0300000004000000
+    - answerCharacter: "\u5927"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+    - answerCharacter: "\u5929"
+      strokeSets:
+      - strokeIndices: 01000000020000000300000004000000
+    - answerCharacter: "\u77E2"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+    - answerCharacter: "\u592D"
+      strokeSets:
+      - strokeIndices: 00000000020000000300000004000000
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 050000000600000007000000
+      - strokeIndices: 08000000090000000b000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 08000000090000000a0000000b000000
+    - answerCharacter: "\u5415"
+      strokeSets:
+      - strokeIndices: 05000000060000000700000008000000090000000b000000
+    - answerCharacter: "\u77E5"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000050000000600000007000000
+    - answerCharacter: "\u541E"
+      strokeSets:
+      - strokeIndices: 0100000002000000030000000400000008000000090000000b000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 01000000
+      - strokeIndices: 02000000
+      - strokeIndices: 07000000
+      - strokeIndices: 0a000000
+      - strokeIndices: 0b000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0100000002000000
+      - strokeIndices: 010000000a000000
+      - strokeIndices: 010000000b000000
+      - strokeIndices: 020000000a000000
+      - strokeIndices: 020000000b000000
+      - strokeIndices: 0a0000000b000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 01000000020000000a000000
+      - strokeIndices: 01000000020000000b000000
+      - strokeIndices: 010000000a0000000b000000
+      - strokeIndices: 020000000a0000000b000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 01000000020000000a0000000b000000
+    - answerCharacter: "\u667A"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+    answerCountMode: 0
+    requiredAnswerCount: 15
+  - levelName: Level_243
+    baseCharacter: "\u6B4C"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 010000000200000003000000
+      - strokeIndices: 060000000700000008000000
+    - answerCharacter: "\u5415"
+      strokeSets:
+      - strokeIndices: 010000000200000003000000060000000700000008000000
+    - answerCharacter: "\u4E01"
+      strokeSets:
+      - strokeIndices: 0500000009000000
+    - answerCharacter: "\u4E8D"
+      strokeSets:
+      - strokeIndices: 000000000500000009000000
+      - strokeIndices: 030000000500000009000000
+    - answerCharacter: "\u53EF"
+      strokeSets:
+      - strokeIndices: 0500000006000000070000000800000009000000
+      - strokeIndices: 0000000001000000020000000300000004000000
+    - answerCharacter: "\u54E5"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000070000000800000009000000
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 0c0000000d000000
+    - answerCharacter: "\u6B20"
+      strokeSets:
+      - strokeIndices: 0a0000000b0000000c0000000d000000
+    - answerCharacter: "\u5439"
+      strokeSets:
+      - strokeIndices: 0600000007000000080000000a0000000b0000000c0000000d000000
+      - strokeIndices: 0100000002000000030000000a0000000b0000000c0000000d000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 00000000
+      - strokeIndices: 03000000
+      - strokeIndices: 05000000
+      - strokeIndices: 08000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0000000003000000
+      - strokeIndices: 0000000005000000
+      - strokeIndices: 0000000008000000
+      - strokeIndices: 0300000005000000
+      - strokeIndices: 0300000008000000
+      - strokeIndices: 0500000008000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 000000000300000005000000
+      - strokeIndices: 000000000300000008000000
+      - strokeIndices: 000000000500000008000000
+      - strokeIndices: 030000000500000008000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 00000000030000000500000008000000
+    - answerCharacter: "\u6B4C"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d000000
+    - answerCharacter: "\u5DE5"
+      strokeSets:
+      - strokeIndices: 000000000400000005000000
+    - answerCharacter: "\u3C24"
+      strokeSets:
+      - strokeIndices: 05000000060000000700000008000000090000000a0000000b0000000c0000000d000000
+      - strokeIndices: 00000000010000000200000003000000040000000a0000000b0000000c0000000d000000
+    answerCountMode: 0
+    requiredAnswerCount: 16
+  - levelName: Level_244
+    baseCharacter: "\u971C"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u6728"
+      strokeSets:
+      - strokeIndices: 08000000090000000a0000000b000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0800000009000000
+    - answerCharacter: "\u516B"
+      strokeSets:
+      - strokeIndices: 0a0000000b000000
+    - answerCharacter: "\u535C"
+      strokeSets:
+      - strokeIndices: 090000000b000000
+      - strokeIndices: 0300000006000000
+      - strokeIndices: 0300000007000000
+    - answerCharacter: "\u4E0B"
+      strokeSets:
+      - strokeIndices: 000000000300000006000000
+      - strokeIndices: 000000000300000007000000
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 0c0000000d00000010000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 0c0000000d0000000e00000010000000
+      - strokeIndices: 0c0000000d0000000f00000010000000
+    - answerCharacter: "\u76EE"
+      strokeSets:
+      - strokeIndices: 0c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u76F8"
+      strokeSets:
+      - strokeIndices: 08000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u96E8"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000050000000600000007000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 00000000
+      - strokeIndices: 08000000
+      - strokeIndices: 0e000000
+      - strokeIndices: 0f000000
+      - strokeIndices: 10000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0000000008000000
+      - strokeIndices: 0e0000000f000000
+      - strokeIndices: 0e00000010000000
+      - strokeIndices: 0f00000010000000
+      - strokeIndices: 000000000e000000
+      - strokeIndices: 000000000f000000
+      - strokeIndices: 0000000010000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 0e0000000f00000010000000
+      - strokeIndices: 000000000e0000000f000000
+      - strokeIndices: 000000000e00000010000000
+      - strokeIndices: 000000000f00000010000000
+    - answerCharacter: "\u971C"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 000000000e0000000f00000010000000
+    - answerCharacter: "\u65E7"
+      strokeSets:
+      - strokeIndices: 090000000c0000000d0000000e00000010000000
+      - strokeIndices: 090000000c0000000d0000000f00000010000000
+    answerCountMode: 0
+    requiredAnswerCount: 16
+  - levelName: Level_245
+    baseCharacter: "\u56A3"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000
+      - strokeIndices: 030000000400000005000000
+      - strokeIndices: 0c0000000d0000000e000000
+      - strokeIndices: 0f0000001000000011000000
+    - answerCharacter: "\u5415"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000c0000000d0000000e000000
+      - strokeIndices: 0300000004000000050000000f0000001000000011000000
+    - answerCharacter: "\u5405"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000
+      - strokeIndices: 0c0000000d0000000e0000000f0000001000000011000000
+    - answerCharacter: "\u54C1"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000c0000000d0000000e0000000f0000001000000011000000
+      - strokeIndices: 0300000004000000050000000c0000000d0000000e0000000f0000001000000011000000
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 0a0000000b000000
+    - answerCharacter: "\u8D1D"
+      strokeSets:
+      - strokeIndices: 08000000090000000a0000000b000000
+    - answerCharacter: "\u9875"
+      strokeSets:
+      - strokeIndices: 060000000700000008000000090000000a0000000b000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 06000000
+      - strokeIndices: 02000000
+      - strokeIndices: 05000000
+      - strokeIndices: 0e000000
+      - strokeIndices: 11000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000006000000
+      - strokeIndices: 0500000006000000
+      - strokeIndices: 060000000e000000
+      - strokeIndices: 0600000011000000
+      - strokeIndices: 020000000e000000
+      - strokeIndices: 0500000011000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 02000000060000000e000000
+      - strokeIndices: 050000000600000011000000
+    - answerCharacter: "\u56A3"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f0000001000000011000000
+    answerCountMode: 0
+    requiredAnswerCount: 11
+  - levelName: Level_246
+    baseCharacter: "\u7167"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000
+      - strokeIndices: 060000000700000008000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+    - answerCharacter: "\u5200"
+      strokeSets:
+      - strokeIndices: 0400000005000000
+    - answerCharacter: "\u53EC"
+      strokeSets:
+      - strokeIndices: 0400000005000000060000000700000008000000
+    - answerCharacter: "\u662D"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000
+    - answerCharacter: "\u706C"
+      strokeSets:
+      - strokeIndices: 090000000a0000000b0000000c000000
+    - answerCharacter: "\u53EA"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000090000000a000000
+    - answerCharacter: "\u5405"
+      strokeSets:
+      - strokeIndices: 000000000100000003000000060000000700000008000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 08000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+    - answerCharacter: "\u7167"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c000000
+    answerCountMode: 0
+    requiredAnswerCount: 11
+  - levelName: Level_247
+    baseCharacter: "\u51FF"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u4E1A"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+    - answerCharacter: "\u5170"
+      strokeSets:
+      - strokeIndices: 0200000003000000040000000700000008000000
+    - answerCharacter: "\u5C71"
+      strokeSets:
+      - strokeIndices: 090000000a0000000b000000
+    - answerCharacter: "\u7ACB"
+      strokeSets:
+      - strokeIndices: 0200000004000000050000000600000007000000
+      - strokeIndices: 0200000004000000050000000600000008000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0800000009000000
+    - answerCharacter: "\u5E72"
+      strokeSets:
+      - strokeIndices: 070000000800000009000000
+    - answerCharacter: "\u4E35"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000070000000800000009000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 04000000
+      - strokeIndices: 07000000
+      - strokeIndices: 08000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0400000007000000
+      - strokeIndices: 0400000008000000
+      - strokeIndices: 0700000008000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 040000000700000008000000
+    - answerCharacter: "\u51FF"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+    - answerCharacter: "\u4E2B"
+      strokeSets:
+      - strokeIndices: 050000000600000009000000
+      - strokeIndices: 020000000300000009000000
+    answerCountMode: 0
+    requiredAnswerCount: 12
+  - levelName: Level_248
+    baseCharacter: "\u8C0C"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u8BA0"
+      strokeSets:
+      - strokeIndices: 0000000001000000
+    - answerCharacter: "\u8279"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+    - answerCharacter: "\u8BA1"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+      - strokeIndices: 00000000010000000200000004000000
+    - answerCharacter: "\u4E0A"
+      strokeSets:
+      - strokeIndices: 030000000500000007000000
+      - strokeIndices: 030000000600000007000000
+    - answerCharacter: "\u8BA9"
+      strokeSets:
+      - strokeIndices: 0000000001000000030000000500000007000000
+      - strokeIndices: 0000000001000000030000000600000007000000
+    - answerCharacter: "\u516B"
+      strokeSets:
+      - strokeIndices: 0800000009000000
+    - answerCharacter: "\u5171"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000070000000800000009000000
+    - answerCharacter: "\u5176"
+      strokeSets:
+      - strokeIndices: 0200000003000000040000000500000006000000070000000800000009000000
+    - answerCharacter: "\u751A"
+      strokeSets:
+      - strokeIndices: 02000000030000000400000005000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 05000000
+      - strokeIndices: 06000000
+      - strokeIndices: 07000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000005000000
+      - strokeIndices: 0200000006000000
+      - strokeIndices: 0200000007000000
+      - strokeIndices: 0500000006000000
+      - strokeIndices: 0500000007000000
+      - strokeIndices: 0600000007000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000500000006000000
+      - strokeIndices: 020000000500000007000000
+      - strokeIndices: 020000000600000007000000
+      - strokeIndices: 050000000600000007000000
+    - answerCharacter: "\u4E96"
+      strokeSets:
+      - strokeIndices: 02000000050000000600000007000000
+    - answerCharacter: "\u8C0C"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u571F"
+      strokeSets:
+      - strokeIndices: 020000000300000007000000
+      - strokeIndices: 020000000400000007000000
+    answerCountMode: 0
+    requiredAnswerCount: 16
+  - levelName: Level_249
+    baseCharacter: "\u8FA8"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u7ACB"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+      - strokeIndices: 090000000a0000000b0000000c0000000d000000
+    - answerCharacter: "\u5341"
+      strokeSets:
+      - strokeIndices: 0e0000000f000000
+      - strokeIndices: 0500000006000000
+    - answerCharacter: "\u5E72"
+      strokeSets:
+      - strokeIndices: 0d0000000e0000000f000000
+      - strokeIndices: 040000000500000006000000
+    - answerCharacter: "\u8F9B"
+      strokeSets:
+      - strokeIndices: 090000000a0000000b0000000c0000000d0000000e0000000f000000
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000
+    - answerCharacter: "\u5348"
+      strokeSets:
+      - strokeIndices: 03000000040000000500000006000000
+      - strokeIndices: 0c0000000d0000000e0000000f000000
+    - answerCharacter: "\u516B"
+      strokeSets:
+      - strokeIndices: 080000000b000000
+      - strokeIndices: 0300000007000000
+      - strokeIndices: 030000000b000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 01000000
+      - strokeIndices: 04000000
+      - strokeIndices: 05000000
+      - strokeIndices: 0a000000
+      - strokeIndices: 0d000000
+      - strokeIndices: 0e000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0100000004000000
+      - strokeIndices: 0100000005000000
+      - strokeIndices: 0400000005000000
+      - strokeIndices: 0a0000000d000000
+      - strokeIndices: 0a0000000e000000
+      - strokeIndices: 0d0000000e000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 010000000400000005000000
+      - strokeIndices: 0a0000000d0000000e000000
+    - answerCharacter: "\u8FA8"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f000000
+    - answerCharacter: "\u4E2B"
+      strokeSets:
+      - strokeIndices: 0b0000000c0000000f000000
+      - strokeIndices: 020000000300000006000000
+    - answerCharacter: "\u65A4"
+      strokeSets:
+      - strokeIndices: 080000000a0000000d0000000f000000
+    answerCountMode: 0
+    requiredAnswerCount: 12
+  - levelName: Level_250
+    baseCharacter: "\u8179"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u6708"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000
+    - answerCharacter: "\u53E3"
+      strokeSets:
+      - strokeIndices: 060000000700000009000000
+    - answerCharacter: "\u65E5"
+      strokeSets:
+      - strokeIndices: 06000000070000000800000009000000
+    - answerCharacter: "\u767D"
+      strokeSets:
+      - strokeIndices: 0400000006000000070000000800000009000000
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 0a0000000c000000
+    - answerCharacter: "\u53C8"
+      strokeSets:
+      - strokeIndices: 0b0000000c000000
+    - answerCharacter: "\u5902"
+      strokeSets:
+      - strokeIndices: 0a0000000b0000000c000000
+    - answerCharacter: "\u590D"
+      strokeSets:
+      - strokeIndices: 0400000005000000060000000700000008000000090000000a0000000b0000000c000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 05000000
+      - strokeIndices: 08000000
+      - strokeIndices: 09000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0500000008000000
+      - strokeIndices: 0500000009000000
+      - strokeIndices: 0800000009000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 050000000800000009000000
+    - answerCharacter: "\u8179"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c000000
+    - answerCharacter: "\u80C9"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000006000000070000000800000009000000
+    answerCountMode: 0
+    requiredAnswerCount: 13
+  - levelName: Level_251
+    baseCharacter: "\u7E41"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u6BCD"
+      strokeSets:
+      - strokeIndices: 0200000003000000040000000500000006000000
+    - answerCharacter: "\u6BCF"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000
+    - answerCharacter: "\u6535"
+      strokeSets:
+      - strokeIndices: 0700000008000000090000000a000000
+    - answerCharacter: "\u654F"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    - answerCharacter: "\u4E48"
+      strokeSets:
+      - strokeIndices: 090000000c0000000d000000
+      - strokeIndices: 070000000c0000000d000000
+    - answerCharacter: "\u5E7A"
+      strokeSets:
+      - strokeIndices: 0b0000000c0000000d000000
+    - answerCharacter: "\u5C0F"
+      strokeSets:
+      - strokeIndices: 0e0000000f00000010000000
+    - answerCharacter: "\u7CF8"
+      strokeSets:
+      - strokeIndices: 0b0000000c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u7CFB"
+      strokeSets:
+      - strokeIndices: 070000000b0000000c0000000d0000000e0000000f00000010000000
+      - strokeIndices: 090000000b0000000c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u4E01"
+      strokeSets:
+      - strokeIndices: 050000000e000000
+    - answerCharacter: "\u4E8D"
+      strokeSets:
+      - strokeIndices: 01000000050000000e000000
+    - answerCharacter: "\u793A"
+      strokeSets:
+      - strokeIndices: 01000000050000000e0000000f00000010000000
+    - answerCharacter: "\u516B"
+      strokeSets:
+      - strokeIndices: 0f00000010000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 01000000
+      - strokeIndices: 05000000
+      - strokeIndices: 08000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0100000005000000
+    - answerCharacter: "\u7E41"
+      strokeSets:
+      - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000
+    answerCountMode: 0
+    requiredAnswerCount: 16
+  - levelName: Level_252
+    baseCharacter: "\u53BF"
+    positionOffset: {x: -2, y: -1}
+    customScale: 1.15
+    answers:
+    - answerCharacter: "\u4E14"
+      strokeSets:
+      - strokeIndices: 0000000001000000020000000300000004000000
+    - answerCharacter: "\u4E91"
+      strokeSets:
+      - strokeIndices: 03000000040000000500000006000000
+      - strokeIndices: 02000000040000000500000006000000
+      - strokeIndices: 02000000030000000500000006000000
+    - answerCharacter: "\u53B6"
+      strokeSets:
+      - strokeIndices: 0500000006000000
+    - answerCharacter: "\u4E00"
+      strokeSets:
+      - strokeIndices: 02000000
+      - strokeIndices: 03000000
+      - strokeIndices: 04000000
+    - answerCharacter: "\u4E8C"
+      strokeSets:
+      - strokeIndices: 0200000003000000
+      - strokeIndices: 0200000004000000
+      - strokeIndices: 0300000004000000
+    - answerCharacter: "\u4E09"
+      strokeSets:
+      - strokeIndices: 020000000300000004000000
+    - answerCharacter: "\u53BF"
+      strokeSets:
+      - strokeIndices: 00000000010000000200000003000000040000000500000006000000
+    answerCountMode: 0
+    requiredAnswerCount: 7
   characterToTone:
   - character: "\u4E00"
     tone: yi
@@ -16392,3 +17530,77 @@ MonoBehaviour:
     tone: jie
   - character: "\u83BD"
     tone: mang
+  - character: "\u5931"
+    tone: shi
+  - character: "\u94C1"
+    tone: tie
+  - character: "\u5584"
+    tone: shan
+  - character: "\u91CF"
+    tone: liang
+  - character: "\u5C11"
+    tone: shao
+  - character: "\u6B65"
+    tone: bu
+  - character: "\u8840"
+    tone: xue
+  - character: "\u76D8"
+    tone: pan
+  - character: "\u76D6"
+    tone: gai
+  - character: "\u667A"
+    tone: zhi
+  - character: "\u54E5"
+    tone: ge
+  - character: "\u6B4C"
+    tone: ge
+  - character: "\u971C"
+    tone: shuang
+  - character: "\u56A3"
+    tone: xiao
+  - character: "\u53EC"
+    tone: zhao
+  - character: "\u662D"
+    tone: zhao
+  - character: "\u706C"
+    tone: biao
+  - character: "\u7167"
+    tone: zhao
+  - character: "\u4E35"
+    tone: zhuo
+  - character: "\u51FF"
+    tone: zao
+  - character: "\u8BA0"
+    tone: yan
+  - character: "\u5176"
+    tone: qi
+  - character: "\u751A"
+    tone: shen
+  - character: "\u8C0C"
+    tone: chen
+  - character: "\u8FA8"
+    tone: bian
+  - character: "\u8179"
+    tone: fu
+  - character: "\u6BCD"
+    tone: mu
+  - character: "\u6BCF"
+    tone: mei
+  - character: "\u654F"
+    tone: min
+  - character: "\u7CF8"
+    tone: mi
+  - character: "\u7CFB"
+    tone: xi
+  - character: "\u7E41"
+    tone: fan
+  - character: "\u53B6"
+    tone: si
+  - character: "\u53BF"
+    tone: xian
+  - character: "\u65F1"
+    tone: han
+  - character: "\u3C24"
+    tone: he
+  - character: "\u80C9"
+    tone: bo
