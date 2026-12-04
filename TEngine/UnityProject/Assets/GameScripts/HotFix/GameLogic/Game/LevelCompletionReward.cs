@@ -26,6 +26,13 @@ namespace GameLogic
 
         public bool HasClaimed(int levelId, int version) => _claimed && version == Version && levelId == _levelId;
 
+        public Dictionary<int, int> GetRewards(int levelId, int version)
+        {
+            return version == Version && levelId == _levelId && _rewards != null
+                ? new Dictionary<int, int>(_rewards)
+                : new Dictionary<int, int>();
+        }
+
         public bool TryClaim(int levelId, int version, bool adCompleted, out Dictionary<int, int> rewards)
         {
             rewards = null;

@@ -15,10 +15,5 @@ namespace GameLogic
         {
             WXBase.StorageSetStringSync(_gameKey, cacheJson);
         }
-
-        public void DeleteAll()
-        {
-            WX.RemoveStorageSync(_gameKey);
-        }
     }
 }

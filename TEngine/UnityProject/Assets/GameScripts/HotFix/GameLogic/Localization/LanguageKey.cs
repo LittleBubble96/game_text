@@ -8,7 +8,7 @@
 namespace GameLogic.Localization
 {
     /// <summary>
-    /// 多语言 Key 常量类（共 104 个 Key）。
+    /// 多语言 Key 常量类（共 109 个 Key）。
     /// </summary>
     public static class LanguageKey
     {
@@ -116,5 +116,10 @@ namespace GameLogic.Localization
         public const string motivation_success5 = "motivation_success5";
         public const string motivation_success6 = "motivation_success6";
         public const string motivation_success7 = "motivation_success7";
+        public const string select_level_title = "select_level_title";
+        public const string select_level_btn = "select_level_btn";
+        public const string select_level_random_btn = "select_level_random_btn";
+        public const string select_level_enter_btn = "select_level_enter_btn";
+        public const string select_level_enter_with_id = "select_level_enter_with_id";
     }
 }

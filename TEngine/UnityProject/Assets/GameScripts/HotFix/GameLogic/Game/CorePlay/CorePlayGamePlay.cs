@@ -67,11 +67,6 @@ namespace GameLogic.GamePlay.CorePlay
             _currentLevelId = levelId >= 1 ? levelId : 1;
         }
 
-        public void StartGame()
-        {
-            _isGameRunning = true;
-        }
-
         public void EndGame()
         {
             _isGameRunning = false;
@@ -86,26 +81,18 @@ namespace GameLogic.GamePlay.CorePlay
 
         // ================ 关卡加载 ================
 
-        /// <summary>加载指定关卡（从配置全新加载）</summary>
-        public void LoadLevel(int levelId)
+        public bool BeginLevel(int levelId, CorePlayRestore restore, string entry)
         {
-            LoadLevelInternal(levelId, null, null, true, "next");
-        }
-
-        /// <summary>加载关卡，可选恢复已找到的答案 + 缓存关卡快照</summary>
-        public void LoadLevel(int levelId, List<int> restoredFoundAnswers, TextLevelData cachedLevelData = null)
-        {
-            LoadLevelInternal(levelId, restoredFoundAnswers, cachedLevelData, true, "home");
+            return LoadLevelInternal(levelId, restore, entry);
         }
 
         /// <summary>仅切换关卡数据，不通知视图、不启动玩法或触发通关。</summary>
         public bool TrySetLevelData(int levelId)
         {
-            return LoadLevelInternal(levelId, null, null, false);
+            return LoadLevelInternal(levelId, null, null);
         }
 
-        private bool LoadLevelInternal(int levelId, List<int> restoredFoundAnswers, TextLevelData cachedLevelData,
-            bool startGame = true, string entry = "direct")
+        private bool LoadLevelInternal(int levelId, CorePlayRestore restore, string entry)
         {
             if (_levelConfig == null)
             {
@@ -119,18 +106,10 @@ namespace GameLogic.GamePlay.CorePlay
                 return false;
             }
 
-            // 关卡数据加载优先级：缓存快照 > 配置文件（通过 levelId -> levelName -> 配置）
-            TextLevelData levelData;
-            if (cachedLevelData != null)
-            {
-                levelData = cachedLevelData;
-                DebugLog($"加载关卡 {levelId}: 使用缓存快照");
-            }
-            else
-            {
-                levelData = _levelConfig.GetLevelDataByLevelId(levelId);
-                DebugLog($"加载关卡 {levelId}: 使用配置文件");
-            }
+            bool resume = restore?.CurrentLevelId == levelId;
+            var cachedLevelData = resume ? restore.GetCachedLevelData() : null;
+            var restoredFoundAnswers = resume ? restore.GetFoundAnswers() : null;
+            var levelData = cachedLevelData ?? _levelConfig.GetLevelDataByLevelId(levelId);
 
             if (levelData == null || !levelData.IsValid())
             {
@@ -155,12 +134,13 @@ namespace GameLogic.GamePlay.CorePlay
                 }
             }
 
-            _isGameRunning = startGame;
+            _isGameRunning = restore != null;
             _completionMethod = "manual";
 
             DebugLog($"加载关卡 {levelId}: 基字『{_currentLevelData.baseCharacter}』, 共 {_currentLevelData.answers.Count} 个答案, 已找到 {_foundAnswerIndices.Count} 个");
-            if (!startGame) return true;
+            if (restore == null) return true;
 
+            restore.SelectLevel(levelId);
             BiMgr.LevelStarted(levelId, levelData.levelName, levelData.baseCharacter, entry,
                 cachedLevelData != null || _foundAnswerIndices.Count > 0, _foundAnswerIndices.Count, GetRequiredAnswerCount());
             OnLevelLoaded?.Invoke(_currentLevelData);
@@ -321,18 +301,6 @@ namespace GameLogic.GamePlay.CorePlay
 
         // ================ 存档 ================
 
-        /// <summary>获取当前存档数据（未开始游戏时返回 null）</summary>
-        public CorePlaySaveData GetSaveData()
-        {
-            if (_currentLevelId < 1) return null;
-            return new CorePlaySaveData
-            {
-                currentLevelId = _currentLevelId,
-                foundAnswerIndices = _foundAnswerIndices.ToList(),
-                cachedLevelData = _currentLevelData
-            };
-        }
-
         /// <summary>将当前关卡进度写入 Restore 对象</summary>
         /// <remarks>
         /// 关卡数据未加载（_currentLevelData == null）时不保存，
@@ -343,9 +311,7 @@ namespace GameLogic.GamePlay.CorePlay
         {
             if (_currentLevelId < 1) return;
             if (_currentLevelData == null) return;
-            // 通关后 _isGameRunning 为 false：进度已由 GameManager.AdvanceSaveToNextLevel
-            // 推进到下一关并落盘，此处不再覆盖，避免把存档回退到“当前关 + 全部答案”
-            // 导致重进游戏时再次触发通关。
+            // 完成事件已推进存档，避免保存满答案的旧关卡。
             if (!_isGameRunning) return;
             restore.SaveCurrentProgress(_currentLevelId, _foundAnswerIndices.ToList(), _currentLevelData);
         }
@@ -356,12 +322,6 @@ namespace GameLogic.GamePlay.CorePlay
         public string GetBaseCharacter()
         {
             return _currentLevelData?.baseCharacter ?? "";
-        }
-
-        /// <summary>是否有下一关（检查 levelId+1 是否存在于关卡表）</summary>
-        public bool HasNextLevel()
-        {
-            return _levelConfig?.GetLevelNameByLevelId(_currentLevelId + 1) != null;
         }
 
         /// <summary>获取已找到的答案字符列表</summary>

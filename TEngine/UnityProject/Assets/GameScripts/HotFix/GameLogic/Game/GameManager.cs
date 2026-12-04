@@ -30,6 +30,10 @@ namespace GameLogic
         private CancellationTokenSource _finishDelayCancellation;
         private readonly LevelCompletionReward _completionReward = new LevelCompletionReward();
         public int CompletionRewardVersion => _completionReward.Version;
+        private bool _isStartingLevel;
+
+        public Dictionary<int, int> GetCompletionRewards(int levelId, int version) =>
+            _completionReward.GetRewards(levelId, version);
 
         public bool CanClaimDoubleReward(int levelId, int version) => _completionReward.CanClaim(levelId, version);
         public bool IsDoubleRewardClaimed(int levelId, int version) => _completionReward.HasClaimed(levelId, version);
@@ -38,7 +42,7 @@ namespace GameLogic
         public bool TryClaimDoubleReward(int levelId, int version, bool adCompleted)
         {
             if (!_completionReward.TryClaim(levelId, version, adCompleted, out var rewards)) return false;
-            GrantRewardMap(levelId, rewards, "level_reward_double_ad");
+            PropDefine.AddLevelRewards(rewards, "level_reward_double_ad");
             return true;
         }
 
@@ -79,7 +83,7 @@ namespace GameLogic
             _cacheManager?.Load();
 
             // 从缓存同步初始关卡ID到 gameplay（避免 _currentLevelId 长期为 -1）
-            int savedLevel = _cacheManager?.CorePlayRestore?.SaveData?.currentLevelId ?? 1;
+            int savedLevel = _cacheManager.CorePlayRestore.CurrentLevelId;
             _corePlayGamePlay?.InitLevelId(savedLevel);
             PreloadGameplayUI(savedLevel);
             var initialLevel = _cacheManager.CorePlayRestore.GetCachedLevelData() ??
@@ -116,7 +120,7 @@ namespace GameLogic
         {
             PreloadUIAsset("UICorePlay");
             PreloadUIAsset("GameViewRoot");
-            if (levelId == 1 && !FirstLevelGuideCompleted) PreloadUIAsset("UIGuide");
+            if (levelId == 1 && !FirstLevelGuideCompleted && !IsLevelCompleted(1)) PreloadUIAsset("UIGuide");
         }
 
         /// <summary>首页就绪后预读结算资源，不阻塞启动，也不触发结算埋点或奖励逻辑。</summary>
@@ -191,46 +195,50 @@ namespace GameLogic
 
         public async UniTask StartGame()
         {
-            await StartCorePlay();
-        }
-
-        private async UniTask StartCorePlay()
-        {
-            if (_levelConfig.LevelCount == 0)
+            int levelId = HomeLevelId;
+            if (levelId == 0)
             {
-                Log.Error("[GameManager] 没有可用的关卡数据");
+                GameModule.UI.ShowUIAsync<UISelectLevel>();
                 return;
             }
 
-            int startLevelId = _cacheManager.CorePlayRestore.SaveData?.currentLevelId ?? 1;
-            // 防御：检查关卡ID是否有效
-            if (_levelConfig.GetLevelNameByLevelId(startLevelId) == null)
-                startLevelId = 1;
+            await StartCorePlay(levelId, "home");
+        }
 
-            // 提前加载；直接从第10关存档进入也能在结算前发起请求。
-            if (startLevelId <= 10) GameSDK.SDK.LoadRecommend();
+        public UniTask StartSelectedLevel(int levelId, bool random) => StartCorePlay(levelId, random ? "random" : "select");
 
-            // 重置存档、GM 跳关、首次预加载失败时也走同一入口。
-            PreloadGameplayUI(startLevelId);
-            PreloadFinishUI();
-
-            var restoredAnswers = _cacheManager.CorePlayRestore.GetFoundAnswers();
-            var cachedLevelData = _cacheManager.CorePlayRestore.GetCachedLevelData();
-
-            // 先初始化视图，再加载关卡（确保视图能响应 OnLevelLoaded）
-            if (_corePlayView == null)
+        private async UniTask StartCorePlay(int levelId, string entry)
+        {
+            if (_isStartingLevel || !IsLevelUnlocked(levelId)) return;
+            _isStartingLevel = true;
+            try
             {
-                _corePlayView = await GenerateCorePlayViewAsync();
-            }
-            _corePlayView.Initialize(CurrentGamePlay, _levelConfig);
-            _corePlayView.OnEnterGameAnim();
-            
-            _corePlayGamePlay.LoadLevel(startLevelId, restoredAnswers, cachedLevelData);
-            CurrentGamePlay.StartGame();
+                if (levelId <= 10 && !IsLevelCompleted(levelId)) GameSDK.SDK.LoadRecommend();
+                PreloadGameplayUI(levelId);
+                PreloadFinishUI();
 
-            Log.Info($"[GameManager] CorePlay 启动，当前关卡: {startLevelId}");
-            GameModule.UI.ShowUIAsync<UICorePlay>();
-            GameModule.UI.CloseUI<UIHome>();
+                if (_corePlayView == null) _corePlayView = await GenerateCorePlayViewAsync();
+                _corePlayView.Initialize(CurrentGamePlay, _levelConfig);
+                _corePlayView.OnEnterGameAnim();
+                if (!TryLoadPlayableLevel(levelId, entry)) return;
+
+                Log.Info($"[GameManager] CorePlay 启动，当前关卡: {levelId}");
+                GameModule.UI.ShowUIAsync<UICorePlay>();
+                GameModule.UI.CloseUI<UISelectLevel>();
+                GameModule.UI.CloseUI<UIFinish>();
+                GameModule.UI.CloseUI<UIHome>();
+            }
+            finally
+            {
+                _isStartingLevel = false;
+            }
+        }
+
+        private bool TryLoadPlayableLevel(int levelId, string entry)
+        {
+            if (!_corePlayGamePlay.BeginLevel(levelId, _cacheManager.CorePlayRestore, entry)) return false;
+            if (!_corePlayGamePlay.IsGameOver()) SaveGameProgress();
+            return true;
         }
         
         private async UniTask<CorePlayView> GenerateCorePlayViewAsync()
@@ -246,37 +254,28 @@ namespace GameLogic
         // ================ 通关处理 ================
         private void OnLevelCompleted(int levelId)
         {
-            // 关卡通关的唯一推进点：把存档推进到下一关（清空答案进度与关卡快照），
-            // 之后无论玩家点“下一关”回到游戏，还是强退重进，都会从下一关开始。
-            // 这一步集中处理，避免各处分散打补丁；gameplay 层无需感知“推进”。
-            AdvanceSaveToNextLevel(levelId);
+            var restore = _cacheManager.CorePlayRestore;
+            if (!restore.TryCompleteLevel(levelId, out bool firstClear)) return;
 
-            // 通关即发放奖励数据（金币/提示道具），强退也不丢、不重复领；
-            // 结算界面点击按钮只播奖励飞行动画表现，不再改数据。
-            GrantLevelReward(levelId);
+            var rewards = firstClear ? GetLevelRewardMap(levelId) : null;
+            _completionReward.Begin(levelId, rewards);
 
-            // 上传刚通关的关卡号，不能使用已推进到下一关的存档值。
-            GameSDK.SDK.UploadCompletedLevel(levelId);
+            string contentVersion = firstClear && levelId == _levelConfig.MaxLevelId
+                ? Application.version + ":" + levelId : null;
+            var cache = _cacheManager.CacheData;
+            bool reportAllCompleted = contentVersion != null && cache.biAllLevelsCompletedVersion != contentVersion;
+            if (reportAllCompleted) cache.biAllLevelsCompletedVersion = contentVersion;
 
-            if (!_corePlayGamePlay.HasNextLevel())
-            {
-                // 每个内容版本仅记录一次；旧存档缺省为 null。
-                string contentVersion = Application.version + ":" + _levelConfig.MaxLevelId;
-                var cache = _cacheManager.CacheData;
-                if (cache.biAllLevelsCompletedVersion != contentVersion)
-                {
-                    cache.biAllLevelsCompletedVersion = contentVersion;
-                    _cacheManager.Save();
-                    BiMgr.AllLevelsCompleted(levelId, contentVersion);
-                }
-            }
+            // 当前关、解锁进度与首通奖励一起写入缓存，随后展示结算。
+            PropDefine.AddLevelRewards(rewards, "level_reward");
+            if (firstClear) GameSDK.SDK.UploadCompletedLevel(levelId);
+            if (reportAllCompleted) BiMgr.AllLevelsCompleted(levelId, contentVersion);
 
             Log.Info($"[GameManager] 游戏通关! 关卡: {levelId}");
-            // 数据立即保存，结算展示稍后进行，给最后一个答案留出入槽动画时间。
-            ShowFinishAfterAnimationAsync(levelId).Forget();
+            ShowFinishAfterAnimationAsync(levelId, firstClear).Forget();
         }
 
-        private async UniTask ShowFinishAfterAnimationAsync(int levelId)
+        private async UniTask ShowFinishAfterAnimationAsync(int levelId, bool firstClear)
         {
             if (_finishDelayCancellation != null) return;
             var cancellation = _finishDelayCancellation = new CancellationTokenSource();
@@ -295,7 +294,7 @@ namespace GameLogic
                     if (coreUI != null && coreUI.IsShowingMotivation)
                         await UniTask.WaitUntil(() => !coreUI.IsShowingMotivation,
                             cancellationToken: cancellation.Token);
-                    await GameModule.UI.ShowUIAsyncAwait<UIFinish>(levelId);
+                    await GameModule.UI.ShowUIAsyncAwait<UIFinish>(levelId, firstClear);
                 }
                 catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
                 {
@@ -307,45 +306,6 @@ namespace GameLogic
                     if (ReferenceEquals(_finishDelayCancellation, cancellation))
                         _finishDelayCancellation = null;
                     cancellation.Dispose();
-                }
-            }
-        }
-
-        /// <summary>
-        /// 按 levelId 查关卡奖励配置并发放到数据层（金币及各类道具）。
-        /// 仅在通关时调用一次，与推进存档一起完成；结算界面只读配置用于展示。
-        /// </summary>
-        private void GrantLevelReward(int levelId)
-        {
-            var rewardMap = GetLevelRewardMap(levelId);
-            _completionReward.Begin(levelId, rewardMap);
-            GrantRewardMap(levelId, rewardMap, "level_reward");
-        }
-
-        private void GrantRewardMap(int levelId, Dictionary<int, int> rewardMap, string source)
-        {
-            if (rewardMap == null || rewardMap.Count == 0) return;
-
-            foreach (var reward in rewardMap)
-            {
-                if (reward.Value <= 0) continue;
-                switch (reward.Key)
-                {
-                    case ItemId.Coin:
-                        PropDefine.AddCoin(reward.Value, source);
-                        break;
-                    case ItemId.TipProp:
-                        PropDefine.AddTip(reward.Value, source);
-                        break;
-                    case ItemId.ResetProp:
-                        PropDefine.AddReset(reward.Value, source);
-                        break;
-                    case ItemId.NextProp:
-                        PropDefine.AddNext(reward.Value, source);
-                        break;
-                    default:
-                        Log.Error($"[GameManager] 关卡 {levelId} 的奖励道具 {reward.Key} 尚未支持发放");
-                        break;
                 }
             }
         }
@@ -363,33 +323,24 @@ namespace GameLogic
             var confReward = ConfigSystem.Instance.Tables.TbReward?.GetOrDefault(rewardId);
             if (confReward?.Rewards == null || confReward.Rewards.Count == 0) return null;
 
-            return new Dictionary<int, int>(confReward.Rewards);
-        }
-
-        /// <summary>
-        /// 将存档推进到 levelId 的下一关并落盘。
-        /// 在 OnLevelCompleted 调用一次即可，强退/回主页时的 SaveGameProgress
-        /// 不会重复推进（存档已是下一关，gameplay 进度对存档不可逆覆盖）。
-        /// 通关最后一关时存档推进到 MaxLevelId+1（超过最大关），用于判断全通关。
-        /// </summary>
-        private void AdvanceSaveToNextLevel(int completedLevelId)
-        {
-            _cacheManager?.AdvanceToNextLevel(completedLevelId);
+            var rewards = new Dictionary<int, int>();
+            foreach (var reward in confReward.Rewards)
+            {
+                if (reward.Value <= 0) continue;
+                if (reward.Key is ItemId.Coin or ItemId.TipProp or ItemId.ResetProp or ItemId.NextProp)
+                    rewards.Add(reward.Key, reward.Value);
+                else
+                    Log.Error($"[GameManager] 关卡 {levelId} 的奖励道具 {reward.Key} 尚未支持发放");
+            }
+            return rewards;
         }
 
         /// <summary>加载下一关</summary>
         public void LoadNextCorePlayLevel()
         {
             int nextLevelId = CurrentGamePlay.CurrentLevelId + 1;
-            if (_levelConfig.GetLevelNameByLevelId(nextLevelId) == null)
-            {
-                Log.Info("[GameManager] 已通过所有关卡!");
-                return;
-            }
-
-            // 下一关没有缓存，直接从配置加载
-            _corePlayGamePlay.LoadLevel(nextLevelId);
-            GameModule.UI.ShowUIAsync<UICorePlay>();
+            if (IsLevelUnlocked(nextLevelId) && TryLoadPlayableLevel(nextLevelId, "next"))
+                GameModule.UI.ShowUIAsync<UICorePlay>();
         }
 
         /// <summary>返回主界面</summary>
@@ -404,6 +355,7 @@ namespace GameLogic
             
             GameModule.UI.CloseUI<UICorePlay>();
             GameModule.UI.CloseUI<UIFinish>();
+            GameModule.UI.CloseUI<UISelectLevel>();
             GameModule.UI.ShowUIAsync<UIHome>();
             
             Log.Info("[GameManager] 返回主界面");
@@ -427,7 +379,7 @@ namespace GameLogic
         }
 
         /// <summary>GM 跳关：只更新玩法数据和关卡存档，保留 UI 及其他存档。</summary>
-        public bool TrySetCorePlayLevel(int levelId)
+        public bool TrySetCorePlayLevel(int levelId, bool overwriteUnlockedLevel = false)
         {
             if (_corePlayGamePlay == null || _cacheManager == null)
             {
@@ -437,17 +389,15 @@ namespace GameLogic
 
             if (!_corePlayGamePlay.TrySetLevelData(levelId)) return false;
 
-            // 数据跳关不启动玩法，不能走仅保存运行中关卡的 SaveGameProgress。
-            // 用完整的新关卡存档替换旧答案与快照，避免下次进入复用旧关卡。
-            _cacheManager.CorePlayRestore.LoadFromData(_corePlayGamePlay.GetSaveData());
+            _cacheManager.CorePlayRestore.JumpToLevel(levelId, overwriteUnlockedLevel);
             _cacheManager.Save();
             return true;
         }
 
         public void ResetProgress()
         {
-            _cacheManager.DeleteAll();
-            CurrentGamePlay.LoadLevel(1);
+            _cacheManager.Reset();
+            TryLoadPlayableLevel(1, "reset");
             _corePlayView?.ClearAllHighlights();
         }
 
@@ -467,18 +417,19 @@ namespace GameLogic
 
         public LevelDataConfigParse LevelConfig => _levelConfig;
         public GameCacheManager CacheManager => _cacheManager;
+        public int UnlockedLevelId => _cacheManager?.CorePlayRestore.UnlockedLevelId ?? 1;
+        public bool IsLevelCompleted(int levelId) => levelId > 0 && levelId < UnlockedLevelId;
 
-        /// <summary>
-        /// 是否已通关所有关卡：存档 currentLevelId 超过最大关卡ID（通关最后一关后推进到 MaxLevelId+1）。
-        /// 实时计算、不持久化通关标志——后续更新新增关卡后 MaxLevelId 增大，判断自动失效，可直接继续游戏。
-        /// </summary>
-        public bool IsAllLevelCompleted
+        public bool IsLevelUnlocked(int levelId) => levelId > 0 && levelId <= UnlockedLevelId &&
+            _levelConfig?.GetLevelDataByLevelId(levelId)?.IsValid() == true;
+
+        public int HomeLevelId
         {
             get
             {
-                int cur = _cacheManager?.CorePlayRestore?.SaveData?.currentLevelId ?? 1;
-                int max = _levelConfig?.MaxLevelId ?? 0;
-                return max > 0 && cur > max;
+                int current = _cacheManager?.CorePlayRestore.CurrentLevelId ?? 1;
+                if (IsLevelUnlocked(current)) return current;
+                return IsLevelUnlocked(UnlockedLevelId) ? UnlockedLevelId : 0;
             }
         }
     }

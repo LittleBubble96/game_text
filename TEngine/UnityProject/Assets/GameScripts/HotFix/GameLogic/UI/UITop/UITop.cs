@@ -17,8 +17,8 @@ namespace GameLogic
         private XYButton _backBtn;
         private XYButton _coinBtn;
 
-        /// <summary>当前数据缓存，用于动画状态对比</summary>
-        private UITopData _currentData;
+        private UITopData _pageData;
+        private bool _coinSuppressed;
 
         /// <summary>上个显示状态（用于判断动画方向）</summary>
         private bool _prevCoinVisible;
@@ -68,7 +68,7 @@ namespace GameLogic
             // 初始状态：全部隐藏
             _prevCoinVisible = false;
             _prevBackVisible = false;
-            _currentData = default;
+            _pageData = default;
 
             SetImmediateHidden(_coinTf, _coinCanvasGroup);
             SetImmediateHidden(_backTf, _backCanvasGroup);
@@ -79,6 +79,7 @@ namespace GameLogic
         {
             base.RegisterEvent();
             AddUIEvent<UITopData>(EventDefine.Event_UITopUpdate, OnTopDataUpdate);
+            AddUIEvent<bool>(EventDefine.Event_UITopCoinSuppression, OnCoinSuppressionChanged);
             AddUIEvent<int>(EventDefine.Event_UITopCoinUpdate, OnCoinCountUpdate);
             AddUIEvent<int>(EventDefine.Event_UITopCoinAddAnim, OnCoinAddAnim);
             EffectTargetRegistry.Register(EffectTargetRegistry.Key.TopCoin , _coinTf);
@@ -110,31 +111,37 @@ namespace GameLogic
         /// </summary>
         private void OnTopDataUpdate(UITopData newData)
         {
-            // 如果数据相同，不做动画
-            if (_currentData.Equals(newData))
-                return;
+            _pageData = newData;
+            ApplyVisibility();
+        }
 
-            // 金币区域显隐
-            if (newData.ShowCoin != _prevCoinVisible)
+        private void OnCoinSuppressionChanged(bool suppressed)
+        {
+            _coinSuppressed = suppressed;
+            ApplyVisibility();
+        }
+
+        private void ApplyVisibility()
+        {
+            bool showCoin = _pageData.ShowCoin && !_coinSuppressed;
+            if (showCoin != _prevCoinVisible)
             {
-                if (newData.ShowCoin)
+                if (_coinCanvasGroup != null) _coinCanvasGroup.blocksRaycasts = showCoin;
+                if (showCoin)
                     PlayShowAnim(_coinTf, _coinCanvasGroup);
                 else
                     PlayHideAnim(_coinTf, _coinCanvasGroup);
-                _prevCoinVisible = newData.ShowCoin;
+                _prevCoinVisible = showCoin;
             }
 
-            // 返回按钮显隐
-            if (newData.ShowBack != _prevBackVisible)
+            if (_pageData.ShowBack != _prevBackVisible)
             {
-                if (newData.ShowBack)
+                if (_pageData.ShowBack)
                     PlayShowAnim(_backTf, _backCanvasGroup);
                 else
                     PlayHideAnim(_backTf, _backCanvasGroup);
-                _prevBackVisible = newData.ShowBack;
+                _prevBackVisible = _pageData.ShowBack;
             }
-
-            _currentData = newData;
         }
 
         /// <summary>

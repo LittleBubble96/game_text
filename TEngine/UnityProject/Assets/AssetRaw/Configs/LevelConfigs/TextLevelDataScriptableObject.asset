@@ -14772,9 +14772,6 @@ MonoBehaviour:
     positionOffset: {x: -2, y: -1}
     customScale: 1.15
     answers:
-    - answerCharacter: "\u5341"
-      strokeSets:
-      - strokeIndices: 0700000008000000
     - answerCharacter: "\u4EBA"
       strokeSets:
       - strokeIndices: 0800000009000000
@@ -15017,8 +15014,6 @@ MonoBehaviour:
     - answerCharacter: "\u4E0A"
       strokeSets:
       - strokeIndices: 000000000200000004000000
-      - strokeIndices: 000000000200000003000000
-      - strokeIndices: 050000000700000008000000
       - strokeIndices: 05000000070000000a000000
       - strokeIndices: 05000000070000000b000000
     - answerCharacter: "\u4E00"
@@ -15176,7 +15171,6 @@ MonoBehaviour:
     - answerCharacter: "\u4E39"
       strokeSets:
       - strokeIndices: 01000000020000000300000004000000
-      - strokeIndices: 01000000020000000400000005000000
     - answerCharacter: "\u76BF"
       strokeSets:
       - strokeIndices: 060000000700000008000000090000000a000000
@@ -15188,9 +15182,6 @@ MonoBehaviour:
       strokeSets:
       - strokeIndices: 04000000080000000a000000
       - strokeIndices: 04000000090000000a000000
-    - answerCharacter: "\u7ACB"
-      strokeSets:
-      - strokeIndices: 030000000400000005000000090000000a000000
     - answerCharacter: "\u4E00"
       strokeSets:
       - strokeIndices: 04000000
@@ -15217,6 +15208,7 @@ MonoBehaviour:
     - answerCharacter: "\u738B"
       strokeSets:
       - strokeIndices: 02000000030000000400000005000000
+      - strokeIndices: 0200000003000000050000000a000000
     - answerCharacter: "\u5E72"
       strokeSets:
       - strokeIndices: 020000000300000005000000
@@ -15226,12 +15218,15 @@ MonoBehaviour:
     - answerCharacter: "\u571F"
       strokeSets:
       - strokeIndices: 030000000400000005000000
+      - strokeIndices: 05000000030000000a000000
     - answerCharacter: "\u5DE5"
       strokeSets:
       - strokeIndices: 020000000400000005000000
+      - strokeIndices: 02000000050000000a000000
     - answerCharacter: "\u4E3B"
       strokeSets:
       - strokeIndices: 0000000002000000030000000400000005000000
+      - strokeIndices: 000000000200000003000000050000000a000000
     - answerCharacter: "\u76BF"
       strokeSets:
       - strokeIndices: 060000000700000008000000090000000a000000
@@ -15476,6 +15471,23 @@ MonoBehaviour:
       strokeSets:
       - strokeIndices: 090000000c0000000d0000000e00000010000000
       - strokeIndices: 090000000c0000000d0000000f00000010000000
+    - answerCharacter: "\u79BE"
+      strokeSets:
+      - strokeIndices: 0100000008000000090000000a0000000b000000
+    - answerCharacter: "\u5343"
+      strokeSets:
+      - strokeIndices: 010000000800000009000000
+    - answerCharacter: "\u548C"
+      strokeSets:
+      - strokeIndices: 0100000008000000090000000a0000000b0000000c0000000d00000010000000
+    - answerCharacter: "\u4EC1"
+      strokeSets:
+      - strokeIndices: 01000000090000000e0000000f000000
+      - strokeIndices: 01000000090000000e00000010000000
+      - strokeIndices: 01000000090000000f00000010000000
+    - answerCharacter: "\u4EE8"
+      strokeSets:
+      - strokeIndices: 01000000090000000e0000000f00000010000000
     answerCountMode: 0
     requiredAnswerCount: 16
   - levelName: Level_245
@@ -15601,6 +15613,7 @@ MonoBehaviour:
     - answerCharacter: "\u5E72"
       strokeSets:
       - strokeIndices: 070000000800000009000000
+      - strokeIndices: 040000000800000009000000
     - answerCharacter: "\u4E35"
       strokeSets:
       - strokeIndices: 00000000010000000200000003000000040000000500000006000000070000000800000009000000
@@ -15631,9 +15644,6 @@ MonoBehaviour:
     positionOffset: {x: -2, y: -1}
     customScale: 1.15
     answers:
-    - answerCharacter: "\u8BA0"
-      strokeSets:
-      - strokeIndices: 0000000001000000
     - answerCharacter: "\u8279"
       strokeSets:
       - strokeIndices: 020000000300000004000000
@@ -15709,19 +15719,16 @@ MonoBehaviour:
     - answerCharacter: "\u5341"
       strokeSets:
       - strokeIndices: 0e0000000f000000
-      - strokeIndices: 0500000006000000
     - answerCharacter: "\u5E72"
       strokeSets:
       - strokeIndices: 0d0000000e0000000f000000
-      - strokeIndices: 040000000500000006000000
+      - strokeIndices: 0a0000000e0000000f000000
     - answerCharacter: "\u8F9B"
       strokeSets:
       - strokeIndices: 090000000a0000000b0000000c0000000d0000000e0000000f000000
-      - strokeIndices: 00000000010000000200000003000000040000000500000006000000
     - answerCharacter: "\u5348"
       strokeSets:
-      - strokeIndices: 03000000040000000500000006000000
-      - strokeIndices: 0c0000000d0000000e0000000f000000
+      - strokeIndices: 080000000d0000000e0000000f000000
     - answerCharacter: "\u516B"
       strokeSets:
       - strokeIndices: 080000000b000000
@@ -15753,7 +15760,6 @@ MonoBehaviour:
     - answerCharacter: "\u4E2B"
       strokeSets:
       - strokeIndices: 0b0000000c0000000f000000
-      - strokeIndices: 020000000300000006000000
     - answerCharacter: "\u65A4"
       strokeSets:
       - strokeIndices: 080000000a0000000d0000000f000000
@@ -15831,8 +15837,7 @@ MonoBehaviour:
       - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a000000
     - answerCharacter: "\u4E48"
       strokeSets:
-      - strokeIndices: 090000000c0000000d000000
-      - strokeIndices: 070000000c0000000d000000
+      - strokeIndices: 000000000c0000000d000000
     - answerCharacter: "\u5E7A"
       strokeSets:
       - strokeIndices: 0b0000000c0000000d000000
@@ -15845,7 +15850,7 @@ MonoBehaviour:
     - answerCharacter: "\u7CFB"
       strokeSets:
       - strokeIndices: 070000000b0000000c0000000d0000000e0000000f00000010000000
-      - strokeIndices: 090000000b0000000c0000000d0000000e0000000f00000010000000
+      - strokeIndices: 000000000b0000000c0000000d0000000e0000000f00000010000000
     - answerCharacter: "\u4E01"
       strokeSets:
       - strokeIndices: 050000000e000000
@@ -15869,6 +15874,9 @@ MonoBehaviour:
     - answerCharacter: "\u7E41"
       strokeSets:
       - strokeIndices: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000
+    - answerCharacter: "\u4EBA"
+      strokeSets:
+      - strokeIndices: 070000000a000000
     answerCountMode: 0
     requiredAnswerCount: 16
   - levelName: Level_252
@@ -15884,9 +15892,6 @@ MonoBehaviour:
       - strokeIndices: 03000000040000000500000006000000
       - strokeIndices: 02000000040000000500000006000000
       - strokeIndices: 02000000030000000500000006000000
-    - answerCharacter: "\u53B6"
-      strokeSets:
-      - strokeIndices: 0500000006000000
     - answerCharacter: "\u4E00"
       strokeSets:
       - strokeIndices: 02000000
@@ -15903,6 +15908,10 @@ MonoBehaviour:
     - answerCharacter: "\u53BF"
       strokeSets:
       - strokeIndices: 00000000010000000200000003000000040000000500000006000000
+    - answerCharacter: "\u4E0A"
+      strokeSets:
+      - strokeIndices: 020000000000000004000000
+      - strokeIndices: 000000000300000004000000
     answerCountMode: 0
     requiredAnswerCount: 7
   characterToTone:
@@ -15940,6 +15949,10 @@ MonoBehaviour:
     tone: wu
   - character: "\u52FA"
     tone: shao
+  - character: "\u660E"
+    tone: ming
+  - character: "\u6708"
+    tone: yue
   - character: "\u53BB"
     tone: qu
   - character: "\u529B"
@@ -15950,10 +15963,6 @@ MonoBehaviour:
     tone: dong
   - character: "\u52AB"
     tone: jie
-  - character: "\u660E"
-    tone: ming
-  - character: "\u6708"
-    tone: yue
   - character: "\u7389"
     tone: yu
   - character: "\u535C"
@@ -17300,8 +17309,6 @@ MonoBehaviour:
     tone: luo
   - character: "\u85A8"
     tone: hong
-  - character: "\u6535"
-    tone: po
   - character: "\u6555"
     tone: chi
   - character: "\u679A"
@@ -17538,8 +17545,8 @@ MonoBehaviour:
     tone: shan
   - character: "\u91CF"
     tone: liang
-  - character: "\u5C11"
-    tone: shao
+  - character: "\u65F1"
+    tone: han
   - character: "\u6B65"
     tone: bu
   - character: "\u8840"
@@ -17554,6 +17561,8 @@ MonoBehaviour:
     tone: ge
   - character: "\u6B4C"
     tone: ge
+  - character: "\u3C24"
+    tone: "\u3C24"
   - character: "\u971C"
     tone: shuang
   - character: "\u56A3"
@@ -17570,8 +17579,6 @@ MonoBehaviour:
     tone: zhuo
   - character: "\u51FF"
     tone: zao
-  - character: "\u8BA0"
-    tone: yan
   - character: "\u5176"
     tone: qi
   - character: "\u751A"
@@ -17582,10 +17589,14 @@ MonoBehaviour:
     tone: bian
   - character: "\u8179"
     tone: fu
+  - character: "\u80C9"
+    tone: bo
   - character: "\u6BCD"
     tone: mu
   - character: "\u6BCF"
     tone: mei
+  - character: "\u6535"
+    tone: po
   - character: "\u654F"
     tone: min
   - character: "\u7CF8"
@@ -17594,13 +17605,5 @@ MonoBehaviour:
     tone: xi
   - character: "\u7E41"
     tone: fan
-  - character: "\u53B6"
-    tone: si
   - character: "\u53BF"
     tone: xian
-  - character: "\u65F1"
-    tone: han
-  - character: "\u3C24"
-    tone: he
-  - character: "\u80C9"
-    tone: bo

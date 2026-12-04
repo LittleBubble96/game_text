@@ -175,8 +175,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveUpdateListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveUpdateListener(action);
+            if (_behaviour != null) _behaviour.RemoveUpdateListener(action);
         }
 
         /// <summary>
@@ -185,8 +184,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveFixedUpdateListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveFixedUpdateListener(action);
+            if (_behaviour != null) _behaviour.RemoveFixedUpdateListener(action);
         }
 
         /// <summary>
@@ -195,8 +193,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveLateUpdateListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveLateUpdateListener(action);
+            if (_behaviour != null) _behaviour.RemoveLateUpdateListener(action);
         }
 
         #endregion
@@ -219,8 +216,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveDestroyListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveDestroyListener(action);
+            if (_behaviour != null) _behaviour.RemoveDestroyListener(action);
         }
 
         /// <summary>
@@ -239,8 +235,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveOnDrawGizmosListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveOnDrawGizmosListener(action);
+            if (_behaviour != null) _behaviour.RemoveOnDrawGizmosListener(action);
         }
         
         /// <summary>
@@ -259,8 +254,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveOnDrawGizmosSelectedListener(Action action)
         {
-            _MakeEntity();
-            _behaviour.RemoveOnDrawGizmosSelectedListener(action);
+            if (_behaviour != null) _behaviour.RemoveOnDrawGizmosSelectedListener(action);
         }
 
         /// <summary>
@@ -279,8 +273,7 @@ namespace TEngine
         /// <param name="action"></param>
         public void RemoveOnApplicationPauseListener(Action<bool> action)
         {
-            _MakeEntity();
-            _behaviour.RemoveOnApplicationPauseListener(action);
+            if (_behaviour != null) _behaviour.RemoveOnApplicationPauseListener(action);
         }
 
         #endregion

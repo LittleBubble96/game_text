@@ -10,10 +10,12 @@ namespace GameLogic.UI
     public class UIHomeLevelTabContentWidget : UIWidget
     {
         private XYButton  _playBtn;
+        private XYButton _selectLevelBtn;
         private XYButton _gameCenterBtn;
         private XYButton _shareBtn;
         private XYButton _settingBtn;
         private RTLTextMeshPro _playBtnName;
+        private RTLTextMeshPro _selectLevelBtnName;
         private RTLTextMeshPro _levelNameText;
         private RTLTextMeshPro _gameCenterText;
         private RTLTextMeshPro _shareText;
@@ -24,16 +26,19 @@ namespace GameLogic.UI
         {
             base.OnCreate();
             _playBtn = CreateWidget<XYButton>("m_btnStartLevel");
+            _selectLevelBtn = CreateWidget<XYButton>("m_btnSelectLevel");
             _gameCenterBtn = CreateWidget<XYButton>("rightActivity/gameCenter");
             _shareBtn = CreateWidget<XYButton>("rightActivity/share");
             _settingBtn = CreateWidget<XYButton>("rightActivity/setting");
             _playBtnName = this.FindChildComponent<RTLTextMeshPro>("m_btnStartLevel/m_btnName");
+            _selectLevelBtnName = FindChildComponent<RTLTextMeshPro>("m_btnSelectLevel/m_btnName");
             _levelNameText = FindChildComponent<RTLTextMeshPro>("m_btnStartLevel/titleBg/Titile");
             _gameCenterText = FindChildComponent<RTLTextMeshPro>("rightActivity/gameCenter/root/m_text");
             _shareText = FindChildComponent<RTLTextMeshPro>("rightActivity/share/root/m_text");
             _settingText = FindChildComponent<RTLTextMeshPro>("rightActivity/setting/root/m_text");
             _levelTextRoot = FindChildComponent<RectTransform>("m_btnStartLevel/titleBg");
             _playBtn.OnAddListener(OnStartLevel);
+            _selectLevelBtn?.OnAddListener(OnSelectLevel);
             _gameCenterBtn.OnAddListener(OnGameCenterBtn);
             _shareBtn.OnAddListener(OnShare);
             _settingBtn.OnAddListener(OnSetting);
@@ -68,6 +73,8 @@ namespace GameLogic.UI
         private void RefreshText()
         {
             _playBtnName.text = LocalizationHelper.GetLocalText(LanguageKey.start_game_btn);
+            if (_selectLevelBtnName != null)
+                _selectLevelBtnName.text = LocalizationHelper.GetLocalText(LanguageKey.select_level_btn);
             SetLevelName();
             _gameCenterText.text = LocalizationHelper.GetLocalText(LanguageKey.home_social);
             _shareText.text = LocalizationHelper.GetLocalText(LanguageKey.home_share);
@@ -83,15 +90,20 @@ namespace GameLogic.UI
         private void OnStartLevel()
         {
             BiMgr.HomeAction("start", GetHomeLevelId());
-            // 已通关所有关卡：弹全通关提示，不再进入游戏
-            if (GameManager.Instance.IsAllLevelCompleted)
-            {
-                GameModule.UI.ShowUIAsync<UIFinishCompleteAllLevel>();
-                return;
-            }
+            StartGameAsync().Forget();
+        }
 
+        private async UniTask StartGameAsync()
+        {
             EnableBtn(false);
-            GameManager.Instance.StartGame().Forget();
+            try { await GameManager.Instance.StartGame(); }
+            finally { if (gameObject != null) EnableBtn(true); }
+        }
+
+        private void OnSelectLevel()
+        {
+            BiMgr.HomeAction("select_level", GetHomeLevelId());
+            GameModule.UI.ShowUIAsync<UISelectLevel>();
         }
 
         private void OnGameCenterBtn()
@@ -116,9 +128,8 @@ namespace GameLogic.UI
         private int GetHomeLevelId()
         {
             var manager = GameManager.Instance;
-            int levelId = manager.CacheManager?.CorePlayRestore?.SaveData?.currentLevelId ?? 1;
-            if (manager.IsAllLevelCompleted) return manager.LevelConfig.MaxLevelId;
-            return manager.LevelConfig?.GetLevelNameByLevelId(levelId) != null ? levelId : 1;
+            int levelId = manager.HomeLevelId;
+            return levelId > 0 ? levelId : manager.LevelConfig?.MaxLevelId ?? 0;
         }
 
         private void SetLevelName()
@@ -126,7 +137,6 @@ namespace GameLogic.UI
             if (_levelNameText == null) return;
             string levelName = GetLevelName();
             _levelNameText.text = levelName;
-            // 全通关或配置未就绪时，不显示不存在的下一关；开始按钮保留原来的全通关提示。
             _levelTextRoot.gameObject.SetActive(!string.IsNullOrEmpty(levelName));
         }
 
@@ -134,19 +144,12 @@ namespace GameLogic.UI
         private string GetLevelName()
         {
             var manager = GameManager.Instance;
-            var config = manager?.LevelConfig;
-            if (config == null || manager.IsAllLevelCompleted) return string.Empty;
+            int levelId = manager.HomeLevelId;
+            if (levelId == 0) return string.Empty;
 
             var restore = manager.CacheManager?.CorePlayRestore;
-            int savedLevelId = restore?.SaveData?.currentLevelId ?? 1;
-            int levelId = savedLevelId;
-            // 与 StartCorePlay 相同：关卡 ID 先通过关卡表映射，失效时回退到第 1 关。
-            if (config.GetLevelNameByLevelId(levelId) == null) levelId = 1;
-
-            // 已开局的关卡优先沿用存档快照，配置更新后也能与实际续玩的字一致。
-            var levelData = levelId == savedLevelId ? restore?.GetCachedLevelData() : null;
-            levelData ??= config.GetLevelDataByLevelId(levelId);
-            if (levelData == null || !levelData.IsValid()) return string.Empty;
+            var levelData = levelId == restore?.CurrentLevelId ? restore.GetCachedLevelData() : null;
+            levelData ??= manager.LevelConfig.GetLevelDataByLevelId(levelId);
 
             return string.Format(LocalizationHelper.GetLocalText(LanguageKey.level_title),
                 levelId, levelData.baseCharacter);

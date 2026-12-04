@@ -123,7 +123,7 @@ namespace GameLogic
         protected override void OnUpdate()
         {
             var manager = GameManager.Instance;
-            if (!_guideRequested && !manager.FirstLevelGuideCompleted &&
+            if (!_guideRequested && !manager.FirstLevelGuideCompleted && !manager.IsLevelCompleted(1) &&
                 manager.CurrentGamePlay is CorePlayGamePlay game && game.CurrentLevelId == 1 &&
                 manager.CurrentView != null && manager.CurrentView.GuideReady)
             {

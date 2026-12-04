@@ -97,7 +97,8 @@ namespace GameLogic
             mono.OnDestroyed -= OnEffectDestroyed;
             mono.Args = null;
 
-            GameDataPoolManager.Instance.RecycleGameObject(mono.gameObject, mono.EffectName);
+            if (GameDataPoolManager.IsValid)
+                GameDataPoolManager.Instance.RecycleGameObject(mono.gameObject, mono.EffectName);
         }
 
         private void OnEffectDestroyed(EffectMono mono)

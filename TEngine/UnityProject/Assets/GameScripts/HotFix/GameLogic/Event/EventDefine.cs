@@ -13,6 +13,9 @@ namespace GameLogic
         /// <summary>UITop 更新事件，携带 UITopData</summary>
         public static int Event_UITopUpdate = "Event_UITopUpdate".GetHashCode();
 
+        /// <summary>临时隐藏顶部金币，携带 bool。</summary>
+        public static int Event_UITopCoinSuppression = "Event_UITopCoinSuppression".GetHashCode();
+
         /// <summary>UITop 金币数量更新事件，携带 int</summary>
         public static int Event_UITopCoinUpdate = "Event_UITopCoinUpdate".GetHashCode();
 

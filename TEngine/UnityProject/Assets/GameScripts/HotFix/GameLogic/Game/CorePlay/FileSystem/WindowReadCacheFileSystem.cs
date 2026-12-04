@@ -25,16 +25,6 @@ namespace GameLogic
             Log.Info($"[GameCache] 缓存已保存: {filePath}");
         }
 
-        public void DeleteAll()
-        {
-            string filePath = GetSaveFilePath();
-            if (File.Exists(filePath))
-            {
-                File.Delete(filePath);
-                Log.Info("[GameCache] 缓存文件已删除");
-            }
-        }
-
         /// <summary>获取存档文件路径</summary>
         private string GetSaveFilePath()
         {

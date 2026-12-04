@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using GameLogic.Data;
 using TEngine;
 
@@ -210,6 +211,25 @@ namespace GameLogic
         /// <summary>设置全部道具数量（GM 等批量修改场景使用）</summary>
         public static void InitPropCounts(int tipCount, int coinCount, int resetCount, int nextCount)
         {
+            SetPropCounts(tipCount, coinCount, resetCount, nextCount, "set_counts", true);
+        }
+
+        internal static void AddLevelRewards(Dictionary<int, int> rewards, string source)
+        {
+            if (rewards == null || rewards.Count == 0)
+            {
+                Save();
+                return;
+            }
+
+            int Count(int id) => rewards.TryGetValue(id, out int count) ? count : 0;
+            SetPropCounts(TipCount + Count(ItemId.TipProp), CoinCount + Count(ItemId.Coin),
+                ResetCount + Count(ItemId.ResetProp), NextCount + Count(ItemId.NextProp), source, false);
+        }
+
+        private static void SetPropCounts(int tipCount, int coinCount, int resetCount, int nextCount,
+            string source, bool notifyUnchanged)
+        {
             var d = Data;
             if (d == null) return;
             int oldTip = d.tipCount, oldCoin = d.coinCount, oldReset = d.resetCount, oldNext = d.nextCount;
@@ -218,14 +238,17 @@ namespace GameLogic
             d.resetCount = resetCount;
             d.nextCount = nextCount;
             Save();
-            BiMgr.ResourceChanged("tip", oldTip, tipCount, "set_counts");
-            BiMgr.ResourceChanged("coin", oldCoin, coinCount, "set_counts");
-            BiMgr.ResourceChanged("reset", oldReset, resetCount, "set_counts");
-            BiMgr.ResourceChanged("next", oldNext, nextCount, "set_counts");
-            GameEvent.Send(EventDefine.Event_PropCountChanged, PropType.Tip, tipCount);
-            GameEvent.Send(EventDefine.Event_PropCountChanged, PropType.Coin, coinCount);
-            GameEvent.Send(EventDefine.Event_PropCountChanged, PropType.Reset, resetCount);
-            GameEvent.Send(EventDefine.Event_PropCountChanged, PropType.Next, nextCount);
+            Notify("tip", PropType.Tip, oldTip, tipCount);
+            Notify("coin", PropType.Coin, oldCoin, coinCount);
+            Notify("reset", PropType.Reset, oldReset, resetCount);
+            Notify("next", PropType.Next, oldNext, nextCount);
+
+            void Notify(string resource, PropType type, int before, int after)
+            {
+                if (!notifyUnchanged && before == after) return;
+                BiMgr.ResourceChanged(resource, before, after, source);
+                GameEvent.Send(EventDefine.Event_PropCountChanged, type, after);
+            }
         }
 
         /// <summary>立即持久化存档</summary>

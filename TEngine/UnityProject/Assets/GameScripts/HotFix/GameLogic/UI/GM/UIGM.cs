@@ -117,23 +117,13 @@ namespace GameLogic
                 else
                     Log.Warning($"[GM] 跳关失败，请检查关卡 {183} 的配置；原进度未修改");
             });
-            await CreateBtnAndInputAsync("跳转关卡", (levelId) =>
-            {
-                if (!int.TryParse(levelId, out int id) || id < 1)
-                {
-                    Log.Warning("[GM] 请输入大于 0 的整数关卡号");
-                    return;
-                }
-
-                if (GameManager.Instance.TrySetCorePlayLevel(id))
-                    Log.Info($"[GM] 关卡数据已切换并保存为 {id}，重新进入游戏后显示目标关卡");
-                else
-                    Log.Warning($"[GM] 跳关失败，请检查关卡 {id} 的配置；原进度未修改");
-            });
+            await CreateBtnAndInputAsync("跳转关卡", input => SetLevelFromInput(input, overwriteUnlockedLevel: false));
+            await CreateBtnAndInputAsync("设置解锁关卡", input => SetLevelFromInput(input, overwriteUnlockedLevel: true));
             await CreateBtnAsync("下一关", () =>
             {
-                GameManager.Instance.LoadNextCorePlayLevel();
-                Log.Info("[GM] 加载下一关");
+                var manager = GameManager.Instance;
+                int nextLevelId = manager.CurrentGamePlay.CurrentLevelId + 1;
+                if (manager.TrySetCorePlayLevel(nextLevelId)) manager.StartGame().Forget();
             });
             await CreateBtnAsync("直接通关", () =>
             {
@@ -206,6 +196,7 @@ namespace GameLogic
                 var gp = gm.CurrentGamePlay as CorePlayGamePlay;
                 Log.Info($"[GM] === 游戏状态 ===");
                 Log.Info($"[GM] 当前关卡ID: {gp?.CurrentLevelId ?? -1}");
+                Log.Info($"[GM] 最高解锁关卡ID: {gm.UnlockedLevelId}");
                 Log.Info($"[GM] 关卡总数: {gp?.TotalLevelCount ?? 0}");
                 Log.Info($"[GM] 游戏运行中: {gp?.IsGameRunning ?? false}");
                 Log.Info($"[GM] 提示道具: {PropDefine.TipCount}");
@@ -255,6 +246,24 @@ namespace GameLogic
                 enumerator.MoveNext();
                 OnClickTopBtn(enumerator.Current.Key);
             }
+        }
+
+        private static void SetLevelFromInput(string input, bool overwriteUnlockedLevel)
+        {
+            if (!int.TryParse(input, out int levelId) || levelId < 1)
+            {
+                Log.Warning("[GM] 请输入大于 0 的整数关卡号");
+                return;
+            }
+
+            var manager = GameManager.Instance;
+            if (!manager.TrySetCorePlayLevel(levelId, overwriteUnlockedLevel))
+            {
+                Log.Warning($"[GM] 设置关卡失败，请检查关卡 {levelId} 的配置；原进度未修改");
+                return;
+            }
+
+            Log.Info($"[GM] 当前关卡 {levelId}，最高解锁关卡 {manager.UnlockedLevelId}，重新进入游戏后显示目标关卡");
         }
 
         #endregion

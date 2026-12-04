@@ -14,12 +14,14 @@ namespace GameLogic.Data
     ///   var cache = new GameCacheManager();
     ///   cache.Load();
     ///   cache.GameSettings.language = "zh";                   // 改设置
-    ///   cache.CorePlayRestore.SetCurrentLevel(3);             // 改关卡
+    ///   cache.CorePlayRestore.SelectLevel(3);                 // 改关卡
     ///   cache.CacheData.gamePropData.tipCount = 5;            // 改道具
     ///   cache.Save();   // 一次性保存全部
     /// </summary>
     public class GameCacheManager
     {
+        private const string LegacyLevelSaveFile = "coreplay_save.json";
+
         /// <summary>缓存数据容器</summary>
         public GameCacheData CacheData { get; private set; }
 
@@ -74,32 +76,29 @@ namespace GameLogic.Data
         /// </summary>
         public void Load()
         {
-            string cacheJson = _readCacheFileSystem?.ReadCache();
-            if (string.IsNullOrEmpty(cacheJson))
-            {
-                Log.Info("[GameCache] 未找到缓存文件，初始化新数据");
-                InitAll();
-                return;
-            }
-            
             try
             {
-                GameCacheData data = JsonUtility.FromJson<GameCacheData>(cacheJson);
-                if (data != null)
+                string cacheJson = _readCacheFileSystem?.ReadCache();
+                bool legacy = string.IsNullOrEmpty(cacheJson);
+                if (legacy)
                 {
-                    CacheData = data;
-                    CacheData.InitAll(); // 确保所有子字段非 null
+                    InitAll();
+                    string path = Path.Combine(Application.persistentDataPath, LegacyLevelSaveFile);
+                    if (!File.Exists(path)) return;
+                    CacheData.corePlaySaveData = JsonUtility.FromJson<CorePlaySaveData>(File.ReadAllText(path));
                 }
                 else
                 {
-                    InitAll();
+                    CacheData = JsonUtility.FromJson<GameCacheData>(cacheJson) ?? new GameCacheData();
                 }
+                CacheData.InitAll();
 
                 // JsonUtility 可能将 JSON null 反序列化为默认空实例，需做有效性校验
                 ValidateCachedLevelData();
 
-                // 将关卡数据同步到 CorePlayRestore
+                int savedUnlock = CacheData.corePlaySaveData?.unlockedLevelId ?? 0;
                 CorePlayRestore.LoadFromData(CacheData.corePlaySaveData);
+                if (legacy || savedUnlock != CorePlayRestore.UnlockedLevelId) Save();
                 Log.Info($"[GameCache] 缓存已加载: 关卡ID={CacheData.corePlaySaveData?.currentLevelId}");
             }
             catch (System.Exception e)
@@ -109,22 +108,10 @@ namespace GameLogic.Data
             }
         }
 
-        /// <summary>删除缓存文件并重置所有数据</summary>
-        public void DeleteAll()
+        /// <summary>保存初始数据，覆盖已有进度。</summary>
+        public void Reset()
         {
-            _readCacheFileSystem?.DeleteAll();
             InitAll();
-        }
-
-        /// <summary>
-        /// 通关推进：将存档推进到 completedLevelId+1（清空答案进度与关卡快照）并落盘。
-        /// 仅在关卡通关时调用一次，集中处理“推进存档”，避免各处分散打补丁。
-        /// 通关最后一关时存档会推进到 MaxLevelId+1（超过最大关），进入游戏时
-        /// 据此判断“已全通关”弹提示；不持久化通关标志，后续更新新增关卡后可继续。
-        /// </summary>
-        public void AdvanceToNextLevel(int completedLevelId)
-        {
-            CorePlayRestore.AdvanceToNextLevel(completedLevelId + 1);
             Save();
         }
 

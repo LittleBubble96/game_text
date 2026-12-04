@@ -95,7 +95,8 @@ namespace GameLogic.GamePlay.CorePlay.View
                     GameSlotViewItem.ResPath, _slotRoot);
                 if (version != _initVersion || _slotRoot == null)
                 {
-                    GameDataPoolManager.Instance.RecycleComponent<GameSlotViewItem>(viewItem, GameSlotViewItem.ResPath);
+                    if (GameDataPoolManager.IsValid)
+                        GameDataPoolManager.Instance.RecycleComponent(viewItem, GameSlotViewItem.ResPath);
                     return;
                 }
                 viewItem.transform.localScale = Vector3.zero;
@@ -175,9 +176,10 @@ namespace GameLogic.GamePlay.CorePlay.View
 
         private void RecycleSlotView()
         {
-            foreach (var slotItem in _slotItems)
+            if (GameDataPoolManager.IsValid)
             {
-                GameDataPoolManager.Instance.RecycleComponent<GameSlotViewItem>(slotItem, GameSlotViewItem.ResPath);
+                foreach (var slotItem in _slotItems)
+                    GameDataPoolManager.Instance.RecycleComponent(slotItem, GameSlotViewItem.ResPath);
             }
             _slotItems.Clear();
         }

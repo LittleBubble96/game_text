@@ -232,6 +232,7 @@ namespace GameLogic
         
         public void RecycleGameObject(GameObject obj, string resPath)
         {
+            if (_released || obj == null || _poolTransform == null) return;
             if (_poolModule.HasObjectPool<PoolObjectItem>(resPath))
             {
                 var _pool = _poolModule.GetObjectPool<PoolObjectItem>(resPath);
@@ -242,6 +243,7 @@ namespace GameLogic
         
         public void RecycleComponent<T>(T obj, string resPath) where T : MonoBehaviour
         {
+            if (_released || obj == null || _poolTransform == null) return;
             if (_poolModule.HasObjectPool<PoolObjectItem>(resPath))
             {
                 var _pool = _poolModule.GetObjectPool<PoolObjectItem>(resPath);                _pool.Unspawn(obj);
