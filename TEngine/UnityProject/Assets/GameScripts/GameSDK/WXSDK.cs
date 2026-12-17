@@ -171,6 +171,16 @@ namespace GameSDK
             WX.CreateGameClubButton(param);
         }
 
+        public void NavigateToMiniGame(string appId)
+        {
+            WX.NavigateToMiniProgram(new NavigateToMiniProgramOption
+            {
+                appId = appId,
+                envVersion = "release",
+                fail = error => UnityEngine.Debug.LogWarning($"[GameOther] {appId}: {error.errMsg}")
+            });
+        }
+
         public void OpenGameClub()
         {
             WXPageManager pageManager = WX.CreatePageManager();

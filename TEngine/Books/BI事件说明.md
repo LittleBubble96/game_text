@@ -33,7 +33,7 @@
 
 验证：运行 `TEngine/Tools/Test-StartupSdk.ps1`，33 项检查通过；独立测试 `TEngine/Tools/StartupTelemetryTests.cs` 覆盖统一登录门禁、重试、迟到回调、FIFO、缓存副本、异常隔离、容量及启动节点去重。微信云函数登录、后台实际接收与 IL2CPP 真机构建仍需验证。
 
-## 已接入的 1–11 项
+## 已接入的业务事件
 
 | 序号 | 事件名 | 时机 | 主要字段 |
 | --- | --- | --- | --- |
@@ -48,6 +48,8 @@
 | 9 | `finish_action` | 结算页首次点击下一关/首页 | `action`：next/home；`duration_sec` 为结算页停留时长 |
 | 10 | `home_action` | 首页点击开始/游戏圈/分享/设置 | `action`：start/game_club/share/setting；`level_id` 为存档将进入的关卡，全通关时为末关 |
 | 11 | `all_levels_complete` | 通关末关 | `last_level_id`；`content_version` |
+| 12 | `play_selected` | 点击「前往选中关」并通过选关校验时 | `level_id` 为选中的目标关卡，`UnlockedLevelId` 为点击时的解锁进度 |
+| 13 | `play_random` | 点击「随机关」并确定可进入的随机关卡时 | `level_id` 为实际随机到的目标关卡，`UnlockedLevelId` 为点击时的解锁进度 |
 
 ## 字段口径
 

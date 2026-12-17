@@ -35,7 +35,7 @@ MonoBehaviour:
   - resourceName: TextGraphics_226_250
     characters: "\u5E42\u7A0E\u5F59\u55EF\u5162\u75F9\u5026\u9041\u83BD\u94C1\u65E6\u5584\u91CF\u6B65\u76D8\u76D6\u667A\u6B4C\u971C\u56A3\u7167\u51FF\u8C0C\u8FA8\u8179"
   - resourceName: TextGraphics_251_275
-    characters: "\u7E41\u53BF"
+    characters: "\u7E41\u53BF\u9192\u8D5B\u4F4F\u67E5\u78A7\u6574\u7AE5\u5180\u76CA"
   - resourceName: TextGraphics_Unassigned
     characters: "\u849F\u5C0F\u7228"
   _pixelScale: 0.004

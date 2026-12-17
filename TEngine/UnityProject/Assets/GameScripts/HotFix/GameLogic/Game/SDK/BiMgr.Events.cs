@@ -217,6 +217,14 @@ namespace GameLogic
             });
         }
 
+        public static void PlayFromLevelPicker(int levelId, int unlockedLevelId, bool random)
+        {
+            ReportEvent(random ? "play_random" : "play_selected", new Dictionary<string, string>
+            {
+                { "level_id", Number(levelId) }, { "UnlockedLevelId", Number(unlockedLevelId) }
+            });
+        }
+
         public static void AllLevelsCompleted(int lastLevelId, string contentVersion)
         {
             var data = Context();

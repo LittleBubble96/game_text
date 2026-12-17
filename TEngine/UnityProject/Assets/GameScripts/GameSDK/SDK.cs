@@ -53,6 +53,7 @@ namespace GameSDK
         public static void ShareAppMessage(string title) => _sdk?.ShareAppMessage(title);
         public static void CreateGameClubButton() => _sdk?.CreateGameClubButton();
         public static void OpenGameClub() => _sdk?.OpenGameClub();
+        public static void NavigateToMiniGame(string appId) => _sdk?.NavigateToMiniGame(appId);
         public static void LoadRecommend() => _sdk?.LoadRecommend();
         public static void ShowRecommend(Func<bool> canShow) => _sdk?.ShowRecommend(canShow);
         public static void ReportGameStart() => _session.ReportGameStart();

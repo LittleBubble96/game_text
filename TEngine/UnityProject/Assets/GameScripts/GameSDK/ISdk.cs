@@ -14,6 +14,7 @@
         void CreateGameClubButton();
 
         void OpenGameClub();
+        void NavigateToMiniGame(string appId);
 
         void LoadRecommend();
         void ShowRecommend(System.Func<bool> canShow);

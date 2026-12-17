@@ -87,9 +87,10 @@ namespace GameLogic
 
             int unlockedLevelId = manager.UnlockedLevelId;
             _unlockedCount = _levelIds.FindLastIndex(id => id <= unlockedLevelId) + 1;
-            int lastUnlockedIndex = _unlockedCount - 1;
-            _page = Math.Max(0, lastUnlockedIndex) / PageSize;
-            _selectedLevelId = lastUnlockedIndex >= 0 ? _levelIds[lastUnlockedIndex] : 0;
+            int selectedIndex = _levelIds.BinarySearch(manager.HomeLevelId);
+            if (selectedIndex < 0) selectedIndex = _unlockedCount - 1;
+            _page = Math.Max(0, selectedIndex) / PageSize;
+            _selectedLevelId = selectedIndex >= 0 ? _levelIds[selectedIndex] : 0;
             _entering = false;
             RefreshPage();
             GameEvent.Send(EventDefine.Event_UITopCoinSuppression, true);
@@ -210,13 +211,15 @@ namespace GameLogic
 
         private async UniTask EnterLevelAsync(int levelId, bool random)
         {
-            if (_entering || !GameManager.Instance.IsLevelUnlocked(levelId)) return;
+            var manager = GameManager.Instance;
+            if (_entering || !manager.IsLevelUnlocked(levelId)) return;
             _entering = true;
             int version = OpenVersion;
             RefreshPage();
             try
             {
-                await GameManager.Instance.StartSelectedLevel(levelId, random);
+                BiMgr.PlayFromLevelPicker(levelId, manager.UnlockedLevelId, random);
+                await manager.StartSelectedLevel(levelId, random);
             }
             finally
             {

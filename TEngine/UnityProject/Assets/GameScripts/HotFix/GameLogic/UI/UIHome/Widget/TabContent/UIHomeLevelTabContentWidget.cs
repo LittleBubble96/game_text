@@ -3,24 +3,23 @@ using Cysharp.Threading.Tasks;
 using GameLogic.Localization;
 using RTLTMPro;
 using TEngine;
-using UnityEngine;
 
 namespace GameLogic.UI
 {
     public class UIHomeLevelTabContentWidget : UIWidget
     {
-        private XYButton  _playBtn;
+        private XYButton _playBtn;
         private XYButton _selectLevelBtn;
         private XYButton _gameCenterBtn;
         private XYButton _shareBtn;
         private XYButton _settingBtn;
         private RTLTextMeshPro _playBtnName;
         private RTLTextMeshPro _selectLevelBtnName;
-        private RTLTextMeshPro _levelNameText;
+        private RTLTextMeshPro _levelNumberText;
         private RTLTextMeshPro _gameCenterText;
         private RTLTextMeshPro _shareText;
         private RTLTextMeshPro _settingText;
-        private RectTransform _levelTextRoot;
+        private RTLTextMeshPro _moreGamesText;
 
         protected override void OnCreate()
         {
@@ -30,15 +29,16 @@ namespace GameLogic.UI
             _gameCenterBtn = CreateWidget<XYButton>("rightActivity/gameCenter");
             _shareBtn = CreateWidget<XYButton>("rightActivity/share");
             _settingBtn = CreateWidget<XYButton>("rightActivity/setting");
-            _playBtnName = this.FindChildComponent<RTLTextMeshPro>("m_btnStartLevel/m_btnName");
-            _selectLevelBtnName = FindChildComponent<RTLTextMeshPro>("m_btnSelectLevel/m_btnName");
-            _levelNameText = FindChildComponent<RTLTextMeshPro>("m_btnStartLevel/titleBg/Titile");
+            CreateWidget<XYButton>("leftActivity/m_btnGameOther").OnAddListener(OnGameOther);
+            _playBtnName = FindChildComponent<RTLTextMeshPro>("m_btnStartLevel/m_btnName");
+            _selectLevelBtnName = FindChildComponent<RTLTextMeshPro>("m_btnSelectLevel/bg/m_btnName");
+            _levelNumberText = FindChildComponent<RTLTextMeshPro>("m_btnSelectLevel/titleBg/Titile");
             _gameCenterText = FindChildComponent<RTLTextMeshPro>("rightActivity/gameCenter/root/m_text");
             _shareText = FindChildComponent<RTLTextMeshPro>("rightActivity/share/root/m_text");
             _settingText = FindChildComponent<RTLTextMeshPro>("rightActivity/setting/root/m_text");
-            _levelTextRoot = FindChildComponent<RectTransform>("m_btnStartLevel/titleBg");
+            _moreGamesText = FindChildComponent<RTLTextMeshPro>("leftActivity/m_btnGameOther/entryRoot/m_title");
             _playBtn.OnAddListener(OnStartLevel);
-            _selectLevelBtn?.OnAddListener(OnSelectLevel);
+            _selectLevelBtn.OnAddListener(OnSelectLevel);
             _gameCenterBtn.OnAddListener(OnGameCenterBtn);
             _shareBtn.OnAddListener(OnShare);
             _settingBtn.OnAddListener(OnSetting);
@@ -73,11 +73,14 @@ namespace GameLogic.UI
         private void RefreshText()
         {
             _playBtnName.text = LocalizationHelper.GetLocalText(LanguageKey.start_game_btn);
-            if (_selectLevelBtnName != null)
-                _selectLevelBtnName.text = LocalizationHelper.GetLocalText(LanguageKey.select_level_btn);
-            SetLevelName();
+            _selectLevelBtnName.text = LocalizationHelper.GetLocalText(LanguageKey.select_level_btn);
+            int levelId = GameManager.Instance.HomeLevelId;
+            _levelNumberText.text = levelId > 0
+                ? string.Format(LocalizationHelper.GetLocalText(LanguageKey.home_level_number), levelId)
+                : LocalizationHelper.GetLocalText(LanguageKey.home_all_levels_complete);
             _gameCenterText.text = LocalizationHelper.GetLocalText(LanguageKey.home_social);
             _shareText.text = LocalizationHelper.GetLocalText(LanguageKey.home_share);
+            _moreGamesText.text = LocalizationHelper.GetLocalText(LanguageKey.home_more_games);
             _settingText.text = LocalizationHelper.GetLocalText(LanguageKey.home_setting);
         }
 
@@ -106,6 +109,11 @@ namespace GameLogic.UI
             GameModule.UI.ShowUIAsync<UISelectLevel>();
         }
 
+        private void OnGameOther()
+        {
+            GameModule.UI.ShowUIAsync<UIGameOther>();
+        }
+
         private void OnGameCenterBtn()
         {
             BiMgr.HomeAction("game_club", GetHomeLevelId());
@@ -132,27 +140,5 @@ namespace GameLogic.UI
             return levelId > 0 ? levelId : manager.LevelConfig?.MaxLevelId ?? 0;
         }
 
-        private void SetLevelName()
-        {
-            if (_levelNameText == null) return;
-            string levelName = GetLevelName();
-            _levelNameText.text = levelName;
-            _levelTextRoot.gameObject.SetActive(!string.IsNullOrEmpty(levelName));
-        }
-
-        /// <summary>获取点击“开始游戏”将进入的关卡名称，不依赖尚未加载或仍停留在上一关的玩法数据。</summary>
-        private string GetLevelName()
-        {
-            var manager = GameManager.Instance;
-            int levelId = manager.HomeLevelId;
-            if (levelId == 0) return string.Empty;
-
-            var restore = manager.CacheManager?.CorePlayRestore;
-            var levelData = levelId == restore?.CurrentLevelId ? restore.GetCachedLevelData() : null;
-            levelData ??= manager.LevelConfig.GetLevelDataByLevelId(levelId);
-
-            return string.Format(LocalizationHelper.GetLocalText(LanguageKey.level_title),
-                levelId, levelData.baseCharacter);
-        }
     }
 }

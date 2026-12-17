@@ -49,6 +49,11 @@ namespace GameSDK
             Log.Info($"[GameCenter] 打开游戏圈");
         }
 
+        public void NavigateToMiniGame(string appId)
+        {
+            Log.Info($"[GameOther] 编辑器预览，目标小游戏 {appId}");
+        }
+
         public void OpenGameClub()
         {
             Log.Info($"[GameCenter] OpenGameClub 打开游戏圈");
